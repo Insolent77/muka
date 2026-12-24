@@ -15,6 +15,7 @@ function show(html){
  if(title)title.id='modal-title'
  $('[role=alert]').textContent=''
  if(!dialog.open)dialog.showModal()
+ syncFloating()
  dialog.scrollTop=0
 }
 $('#close').onclick=()=>dialog.close()
@@ -24,6 +25,33 @@ dialog.onclick=e=>{
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
 }
 const box=$('#cart'), params=new URLSearchParams(location.search)
+const header=$('header'), upper=$('#basket'), floating=$('#floating')
+const mobile=matchMedia('(max-width:730px)')
+function syncFloating(){
+ const rect=upper.getBoundingClientRect()
+ const visible=rect.bottom>0&&rect.top<innerHeight&&rect.right>0&&rect.left<innerWidth
+ const hide=visible||!box.hidden||dialog.open||!menu.length||(!mobile.matches&&!total())
+ if(floating.hidden!==hide)floating.hidden=hide
+}
+// Observer delivery can lag a paint. Sample only while the header is moving.
+new IntersectionObserver(syncFloating,{threshold:0}).observe(upper)
+let motionFrame
+function trackMotion(){
+ syncFloating()
+ motionFrame=requestAnimationFrame(trackMotion)
+}
+function headerMotion(e){
+ if(e.target!==header||e.propertyName!=='transform')return
+ cancelAnimationFrame(motionFrame)
+ if(e.type==='transitionrun')trackMotion()
+ else syncFloating()
+}
+for(const event of ['transitionrun','transitionend','transitioncancel']){
+ header.addEventListener(event,headerMotion)
+}
+mobile.addEventListener('change',syncFloating)
+dialog.addEventListener('close',syncFloating)
+addEventListener('pageshow',syncFloating)
 const route=i=>'menu/'+menu[i].slug+'/'
 const dishRoute=k=>route(split(k)[0])+dish(k).slug+'/'
 const icons=[4.4,23.1,41,59,77.4,95.1]
@@ -55,10 +83,11 @@ function controls(k){
 }
 function save(){
  localStorage.setItem('muka.demo.cart',JSON.stringify(cart))
- $('#basket span').textContent=total()?money(total()):'Корзина'
- $('#floating').hidden=!total()||!box.hidden
- $('#floating').textContent='Корзина · '+money(total())
- $('#basket').setAttribute('aria-expanded',!box.hidden)
+ const sum=total()
+ upper.querySelector('span').textContent=sum?money(sum):'Корзина'
+ floating.textContent='Корзина · '+money(sum)
+ upper.setAttribute('aria-expanded',!box.hidden)
+ syncFloating()
  document.querySelectorAll('[data-qty]').forEach(el=>el.innerHTML=controls(el.dataset.qty))
 }
 const norm=v=>v.trim().toLowerCase().replaceAll('ё','е')
@@ -156,7 +185,7 @@ function basket(){
  save()
 }
 $('#dismiss').onclick=closeCart
-$('#basket').onclick=$('#floating').onclick=()=>box.hidden?basket():closeCart()
+upper.onclick=floating.onclick=()=>box.hidden?basket():closeCart()
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!box.hidden)closeCart()
  if(e.key==='Enter'&&e.target.dataset.photo)e.target.click()
@@ -177,7 +206,7 @@ let previous=0
 addEventListener('scroll',()=>{
  const y=Math.max(0,scrollY)
  if(Math.abs(y-previous)<9&&y>20)return
- $('header').classList.toggle('away',y>60&&y>previous)
+ header.classList.toggle('away',y>60&&y>previous)
  previous=y
 },{passive:true})
 async function init(){

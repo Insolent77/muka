@@ -4,6 +4,7 @@
   "scripts": {
     "build": "node build.cjs",
     "test:routes": "node tests/routes.cjs",
+    "test:cart": "node tests/cart-visibility.cjs",
     "start": "node server.js",
     "test": "node tests/demo.cjs"
   },
