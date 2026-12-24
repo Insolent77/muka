@@ -1,4 +1,9 @@
 const $=s=>document.querySelector(s), dialog=$('dialog'), panel=$('#panel')
+// Freeze the deployment base before history changes the document URL.
+const root=new URL('../',document.currentScript.src)
+$('base').href=root.href
+const currentPath=()=>location.pathname.slice(root.pathname.length)
+const [section,categorySlug,itemSlug]=currentPath().split('/')
 let menu=[],active=0,cart={}
 const money=n=>n.toLocaleString('ru-RU')+' ₽'
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -19,7 +24,8 @@ dialog.onclick=e=>{
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
 }
 const box=$('#cart'), params=new URLSearchParams(location.search)
-const route=i=>'menu.html?category='+i
+const route=i=>'menu/'+menu[i].slug+'/'
+const dishRoute=k=>route(split(k)[0])+dish(k).slug+'/'
 const icons=[4.4,23.1,41,59,77.4,95.1]
 const split=k=>k.split('-').map(Number)
 function icon(i){
@@ -59,20 +65,18 @@ const norm=v=>v.trim().toLowerCase().replaceAll('ё','е')
 function render(){
  if(!$('#menu'))return
  const query=norm($('#search').value)
- const state=new URLSearchParams({category:active})
- if(query)state.set('q',query)
- history.replaceState(null,'','?'+state)
- $('#tabs').innerHTML=menu.map((c,i)=>`<button class="${!query&&active===i?'selected':''}" data-cat="${i}">${i<6?icon(i):visual(i+'-0')}${c.name}</button>`).join('')
+ const search=query?'?q='+encodeURIComponent(query):''
+ $('#tabs').innerHTML=menu.map((c,i)=>`<a href="${route(i)}" class="${!query&&active===i?'selected':''}">${i<6?icon(i):visual(i+'-0')}${c.name}</a>`).join('')
  $('#results').innerHTML=menu.map((c,i)=>{
  if(!query&&i!==active)return ''
  const cards=c.items.map((d,j)=>{
  if(!norm(c.name+' '+d.name).includes(query))return ''
  const k=i+'-'+j
- return `<div class="card"><a href="dish.html?id=${k}&${state}"><div class="picture">${visual(k)}</div>${d.name}</a><div class="buy"><strong>${money(d.price)}</strong><div data-qty="${k}">${controls(k)}</div></div></div>`
+ return `<div class="card"><a href="${dishRoute(k)+search}"><div class="picture">${visual(k)}</div>${d.name}</a><div class="buy"><strong>${money(d.price)}</strong><div data-qty="${k}">${controls(k)}</div></div></div>`
  }).filter(Boolean)
  if(!cards.length)return ''
  return `<h2>${c.name}<small>${cards.length}</small></h2><div class="grid">${cards.join('')}</div>`+(query?'':gallery(c))
- }).join('')||'<p>Ничего не нашли. Попробуйте другое название.</p><button class="soft" data-cat="0">Сбросить поиск</button>'
+ }).join('')||'<p>Ничего не нашли. Попробуйте другое название.</p><a class="soft" href="menu/">Сбросить поиск</a>'
 }
 function gallery(c){
  if(!c.photos.length)return ''
@@ -120,15 +124,15 @@ function openGallery(thumbnail){
  }
 }
 function detail(){
- const k=params.get('id')
+ const k=active+'-'+menu[active]?.items.findIndex(item=>item.slug===itemSlug)
  if(!/^\d+-\d+$/.test(k)||!dish(k)){
- $('#detail').innerHTML='<p>Блюдо не найдено</p><a href="menu.html">← В меню</a>';return
+ $('#detail').innerHTML='<p>Блюдо не найдено</p><a href="menu/">← В меню</a>';return
  }
  const [i,j]=split(k),c=menu[i],d=dish(k)
  const pizza=['Классическая пицца с томатами, сыром и базиликом.','Ветчина и грибы на неаполитанской основе.','Пицца с грибной начинкой.','Цыплёнок с ароматным соусом песто.','Пицца с пряной колбасой пепперони.','Сладкая груша и пикантная горгонзола.','Сочетание четырёх видов сыра.','Ветчина и вяленые томаты.','Креветки со сладким ананасом.','Пицца с беконом.','Мясная пицца.','Пицца с курицей.','Пицца по мотивам салата «Цезарь».','Пармская пицца.','Пицца с ананасом.','Два вкуса в одной пицце. Укажите пожелания в комментарии к заказу.','Пицца с морепродуктами.']
  const description=d.description||(i===0&&pizza[j])||({'1-0':'Открытая лодочка из теста с сыром и яйцом.','2-5':'Семь маленьких хинкали с хрустящей жареной корочкой.','2-4':'Хинкали в нежном сливочном соусе.'})[k]||''
  document.title=d.name+' · MUKA Pizza'
- const back=route(i)+(params.has('q')?'&q='+encodeURIComponent(params.get('q')):'')
+ const back=route(i)+(params.has('q')?'?q='+encodeURIComponent(params.get('q')):'')
  const caption=d.tile===undefined?'Фото MUKA из ВКонтакте':'Иллюстрация · подача может отличаться'
  const portion=d.name.match(/\d+ шт\.|\d+(?:,\d+)? л/)?.[0]
  $('#detail').innerHTML=`<a href="${back}">← ${params.has('q')?'К результатам поиска':c.name}</a>
@@ -136,7 +140,7 @@ function detail(){
  <div><small>${c.name}</small><h1>${d.name}</h1><p>${description}</p>
  ${portion?'<p>Порция · '+portion+'</p>':''}
  <div class="buy"><strong>${money(d.price)}</strong><div data-qty="${k}">${controls(k)}</div></div>
- <p><a href="delivery.html">Доставка и самовывоз →</a></p>
+ <p><a href="delivery/">Доставка и самовывоз →</a></p>
  <small>Точный состав, вес порции и аллергены уточните в кафе по телефону <a href="#demo-call" data-call>+7 (905) 014-55-50</a>.</small></div></div>
  ${gallery(c)}`
 }
@@ -147,7 +151,7 @@ function closeCart(){
 function basket(){
  if(dialog.open)dialog.close()
  box.hidden=false
- $('#lines').innerHTML=Object.entries(cart).map(([k,q])=>`<div class="line"><a href="dish.html?id=${k}"><div class="picture">${visual(k)}</div><span><small>${menu[split(k)[0]].name}</small>${dish(k).name}</span></a><strong>${money(dish(k).price*q)}</strong>${controls(k)}</div>`).join('')
+ $('#lines').innerHTML=Object.entries(cart).map(([k,q])=>`<div class="line"><a href="${dishRoute(k)}"><div class="picture">${visual(k)}</div><span><small>${menu[split(k)[0]].name}</small>${dish(k).name}</span></a><strong>${money(dish(k).price*q)}</strong>${controls(k)}</div>`).join('')
  cartActions()
  save()
 }
@@ -159,16 +163,10 @@ document.addEventListener('keydown',e=>{
 })
 document.addEventListener('click',e=>{
  if(!box.hidden&&!e.target.closest('dialog,#basket,#floating,#cart,[data-inc],[data-dec]'))closeCart()
- const t=e.target.closest('[data-cat],[data-inc],[data-dec],[data-photo]')
+ const t=e.target.closest('[data-inc],[data-dec],[data-photo]')
  if(!t)return
- const {cat,inc,dec,photo}=t.dataset
+ const {inc,dec,photo}=t.dataset
  if(photo)return openGallery(t)
- if(cat!==undefined){
- active=+cat;$('#search').value='';render()
- $('#tabs .selected').scrollIntoView({block:'nearest',inline:'center'})
- window.scrollTo(0,0)
- return
- }
  const k=inc||dec
  cart[k]=Math.min(99,(cart[k]||0)+(inc?1:-1))
  if(!cart[k])delete cart[k]
@@ -183,22 +181,31 @@ addEventListener('scroll',()=>{
  previous=y
 },{passive:true})
 async function init(){
- const page=location.pathname.split('/').pop()||'./'
- const section=page==='dish.html'?'menu.html':page
- $('nav a[href="'+section+'"]')?.setAttribute('aria-current',page===section?'page':'location')
+ const navLink=section?section+'/':'./'
+ $('nav a[href="'+navLink+'"]')?.setAttribute('aria-current',categorySlug?'location':'page')
+ const topLink=$('footer a[href="#top"]')
+ if(topLink)topLink.onclick=e=>{e.preventDefault();window.scrollTo(0,0)}
  menu=await (await fetch('public/menu.json',{cache:'no-cache'})).json()
+ active=categorySlug?menu.findIndex(c=>c.slug===categorySlug):0
  loadBasket()
  if($('#categories'))$('#categories').innerHTML=menu.slice(0,6).map((c,i)=>`<a href="${route(i)}" style="--i:${i}">${icon(i)}${c.name}</a>`).join('')
  if($('#search')){
- active=menu[+params.get('category')]?+params.get('category'):0
  $('#search').value=params.get('q')||''
- $('#search').oninput=render
+ $('#search').oninput=()=>{
+  const url=new URL(location.href)
+  const query=$('#search').value.trim()
+  if(query)url.searchParams.set('q',query)
+  else url.searchParams.delete('q')
+  history.replaceState(null,'',url)
+  render()
+ }
  render()
  const tab=$('#tabs .selected')
  if(tab&&innerWidth<=950)$('#tabs').scrollLeft=tab.offsetLeft-16
+ else if(tab)$('#tabs').scrollTop=Math.max(0,tab.offsetTop-$('#tabs').offsetTop-100)
  }
  if($('#detail'))detail()
  save()
-
+ restoreOverlay()
 }
 document.addEventListener("DOMContentLoaded",()=>init().catch(()=>show('Не удалось загрузить сайт. Обновите страницу.')))

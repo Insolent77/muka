@@ -127,8 +127,8 @@ header a[aria-current]{color:var(--red)}
 #search:focus{outline:2px solid var(--red)}
 .catalog{display:grid;grid-template-columns:clamp(200px,18vw,265px) 1fr;gap:3vw;align-items:start;margin-top:2em}
 #tabs{display:flex;flex-direction:column;align-items:stretch;gap:3px;position:sticky;top:calc(var(--header-height) + 10px);max-height:calc(100dvh - var(--header-height) - 26px);overflow:auto;scrollbar-width:thin}
-#tabs button{border-radius:16px;display:flex;gap:12px;align-items:center;font-size:clamp(16px,1.22vw,19px);padding:5px 12px;white-space:nowrap;min-height:48px}
-#tabs button:hover,#tabs .selected{background:#f6e8df;color:#b83831}
+#tabs a{border-radius:16px;display:flex;gap:12px;align-items:center;font-size:clamp(16px,1.22vw,19px);padding:5px 12px;white-space:nowrap;min-height:48px}
+#tabs a:hover,#tabs .selected{background:#f6e8df;color:#b83831}
 #tabs .selected{font-weight:600}
 #tabs .icon,#tabs .art{width:40px;margin:0}
 #tabs .art{width:35px;margin:0 2.5px}
@@ -173,7 +173,7 @@ header a[aria-current]{color:var(--red)}
 @media(max-width:950px){
 .catalog{display:block;margin-top:15px}
 #tabs{flex-direction:row;position:relative;top:0;overflow:auto;scrollbar-width:thin;padding-bottom:8px;margin-bottom:16px}
-#tabs button{background:#f6efe8}
+#tabs a{background:#f6efe8}
 #tabs .selected{background:#f3ded4}
 }
 @media(max-width:730px){
@@ -190,7 +190,7 @@ header a[aria-current]{color:var(--red)}
 .card .buy:has(.step){align-items:flex-start;flex-direction:column}
 .find{width:54%;font-size:14px}
 #search{padding-right:5px}
-#tabs button{gap:6px;font-size:15px;padding:4px 10px}
+#tabs a{gap:6px;font-size:15px;padding:4px 10px}
 #tabs .icon,#tabs .art{width:32px}
 }
 @media(max-width:370px){nav{font-size:14px}#cart{font-size:14px}.card a{font-size:16px}.line .picture{width:40px}}

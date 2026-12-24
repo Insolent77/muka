@@ -12,117 +12,137 @@
         "name": "Маргарита",
         "price": 730,
         "image": "pizzas.png",
-        "tile": 0
+        "tile": 0,
+        "slug": "margherita"
       },
       {
         "name": "Ветчина и грибы",
         "price": 860,
         "image": "pizzas.png",
-        "tile": 1
+        "tile": 1,
+        "slug": "vetchina-i-griby"
       },
       {
         "name": "Грибная",
         "price": 850,
         "image": "pizzas.png",
-        "tile": 2
+        "tile": 2,
+        "slug": "gribnaya"
       },
       {
         "name": "Цыплёнок песто",
         "price": 880,
         "image": "pizzas.png",
-        "tile": 3
+        "tile": 3,
+        "slug": "tsyplenok-pesto"
       },
       {
         "name": "Пепперони",
         "price": 790,
         "image": "pizzas.png",
-        "tile": 4
+        "tile": 4,
+        "slug": "pepperoni"
       },
       {
         "name": "С грушей и горгонзолой",
         "price": 870,
         "image": "pizzas.png",
-        "tile": 5
+        "tile": 5,
+        "slug": "grusha-i-gorgonzola"
       },
       {
         "name": "4 сыра",
         "price": 930,
         "image": "pizzas.png",
-        "tile": 6
+        "tile": 6,
+        "slug": "chetyre-syra"
       },
       {
         "name": "С ветчиной и вялеными томатами",
         "price": 880,
         "image": "pizzas.png",
-        "tile": 7
+        "tile": 7,
+        "slug": "vetchina-i-vyalenye-tomaty"
       },
       {
         "name": "Креветки и ананас",
         "price": 910,
         "image": "pizzas.png",
-        "tile": 8
+        "tile": 8,
+        "slug": "krevetki-i-ananas"
       },
       {
         "name": "Беконнерро",
         "price": 910,
         "image": "pizzas.png",
-        "tile": 9
+        "tile": 9,
+        "slug": "bekonnerro"
       },
       {
         "name": "Мясной пир",
         "price": 930,
         "image": "pizzas.png",
-        "tile": 10
+        "tile": 10,
+        "slug": "myasnoy-pir"
       },
       {
         "name": "Куриная",
         "price": 880,
         "image": "pizzas.png",
-        "tile": 11
+        "tile": 11,
+        "slug": "kurinaya"
       },
       {
         "name": "Цезарь",
         "price": 880,
         "image": "pizzas.png",
-        "tile": 12
+        "tile": 12,
+        "slug": "tsezar"
       },
       {
         "name": "Пармская",
         "price": 910,
         "image": "pizzas.png",
-        "tile": 13
+        "tile": 13,
+        "slug": "parmskaya"
       },
       {
         "name": "Гавайская",
         "price": 910,
         "image": "pizzas.png",
-        "tile": 14
+        "tile": 14,
+        "slug": "gavayskaya"
       },
       {
         "name": "Пицца из половинок",
         "price": 950,
         "image": "pizzas.png",
-        "tile": 15
+        "tile": 15,
+        "slug": "iz-polovinok"
       },
       {
         "name": "С морепродуктами",
         "price": 1140,
         "image": "food.png",
-        "tile": 8
+        "tile": 8,
+        "slug": "s-moreproduktami"
       },
       {
         "name": "Ламаджо с говядиной и свининой",
         "price": 220,
         "image": "food.png",
-        "tile": 9
+        "tile": 9,
+        "slug": "lamadzho-s-myasom"
       },
       {
         "name": "Ламаджо с сыром",
         "price": 240,
         "image": "bread.jpg",
-        "tile": 0
+        "tile": 0,
+        "slug": "lamadzho-s-syrom"
       }
-    ]
+    ],
+    "slug": "pizza"
   },
   {
     "name": "Хачапури",
@@ -134,45 +154,53 @@
       {
         "name": "По-аджарски",
         "price": 620,
-        "image": "19.jpg"
+        "image": "19.jpg",
+        "slug": "po-adzharski"
       },
       {
         "name": "По-аджарски XXL",
         "price": 970,
         "image": "bread.jpg",
-        "tile": 1
+        "tile": 1,
+        "slug": "po-adzharski-xxl"
       },
       {
         "name": "По-аджарски с ветчиной и луком фри",
         "price": 660,
         "image": "bread.jpg",
-        "tile": 2
+        "tile": 2,
+        "slug": "po-adzharski-s-vetchinoy-i-lukom-fri"
       },
       {
         "name": "По-мегрельски",
         "price": 630,
         "image": "bread.jpg",
-        "tile": 3
+        "tile": 3,
+        "slug": "po-megrelski"
       },
       {
         "name": "По-имеретински",
         "price": 590,
         "image": "bread.jpg",
-        "tile": 4
+        "tile": 4,
+        "slug": "po-imeretinski"
       },
       {
         "name": "Хлеб фугас",
         "price": 100,
         "image": "bread.jpg",
-        "tile": 5
+        "tile": 5,
+        "slug": "khleb-fugas"
       },
       {
         "name": "Лаваш тонкий",
         "price": 70,
         "image": "bread.jpg",
-        "tile": 6
+        "tile": 6,
+        "slug": "lavash-tonkiy"
       }
-    ]
+    ],
+    "slug": "khachapuri"
   },
   {
     "name": "Хинкали",
@@ -187,36 +215,43 @@
         "name": "С курицей",
         "price": 110,
         "image": "bread.jpg",
-        "tile": 7
+        "tile": 7,
+        "slug": "s-kuritsey"
       },
       {
         "name": "С говядиной и свининой",
         "price": 120,
         "image": "bread.jpg",
-        "tile": 8
+        "tile": 8,
+        "slug": "s-govyadinoy-i-svininoy"
       },
       {
         "name": "С сыром",
         "price": 120,
         "image": "bread.jpg",
-        "tile": 9
+        "tile": 9,
+        "slug": "s-syrom"
       },
       {
         "name": "Жареные хинкали",
         "price": 130,
-        "image": "27.jpg"
+        "image": "27.jpg",
+        "slug": "zharenye"
       },
       {
         "name": "В сливочном соусе",
         "price": 470,
-        "image": "25.jpg"
+        "image": "25.jpg",
+        "slug": "v-slivochnom-souse"
       },
       {
         "name": "Жареные мини-хинкали, 7 шт.",
         "price": 300,
-        "image": "6.jpg"
+        "image": "6.jpg",
+        "slug": "zharenye-mini-khinkali"
       }
-    ]
+    ],
+    "slug": "khinkali"
   },
   {
     "name": "Шашлык",
@@ -232,93 +267,109 @@
         "name": "Стейк из говядины",
         "price": 300,
         "image": "grill.jpg",
-        "tile": 0
+        "tile": 0,
+        "slug": "steyk-iz-govyadiny"
       },
       {
         "name": "Из свинины",
         "price": 190,
         "image": "grill.jpg",
-        "tile": 1
+        "tile": 1,
+        "slug": "iz-svininy"
       },
       {
         "name": "Из баранины",
         "price": 330,
         "image": "grill.jpg",
-        "tile": 2
+        "tile": 2,
+        "slug": "iz-baraniny"
       },
       {
         "name": "Из курицы",
         "price": 190,
         "image": "grill.jpg",
-        "tile": 3
+        "tile": 3,
+        "slug": "iz-kuritsy"
       },
       {
         "name": "Люля из курицы и свинины",
         "price": 210,
         "image": "grill.jpg",
-        "tile": 4
+        "tile": 4,
+        "slug": "lyulya-iz-kuritsy-i-svininy"
       },
       {
         "name": "Люля из баранины",
         "price": 240,
         "image": "grill.jpg",
-        "tile": 5
+        "tile": 5,
+        "slug": "lyulya-iz-baraniny"
       },
       {
         "name": "Из куриных крыльев",
         "price": 180,
         "image": "grill.jpg",
-        "tile": 6
+        "tile": 6,
+        "slug": "kurinye-krylya"
       },
       {
         "name": "Из сёмги",
         "price": 360,
         "image": "grill.jpg",
-        "tile": 7
+        "tile": 7,
+        "slug": "iz-semgi"
       },
       {
         "name": "Из картофеля",
         "price": 90,
         "image": "grill.jpg",
-        "tile": 8
+        "tile": 8,
+        "slug": "iz-kartofelya"
       },
       {
         "name": "Из грибов",
         "price": 140,
         "image": "grill.jpg",
-        "tile": 9
+        "tile": 9,
+        "slug": "iz-gribov"
       },
       {
         "name": "Из баклажанов",
         "price": 140,
         "image": "grill.jpg",
-        "tile": 10
+        "tile": 10,
+        "slug": "iz-baklazhanov"
       },
       {
         "name": "Из перца",
         "price": 140,
         "image": "grill.jpg",
-        "tile": 11
+        "tile": 11,
+        "slug": "iz-pertsa"
       },
       {
         "name": "Маринад из свинины, карбонат",
         "price": 700,
         "image": "grill.jpg",
-        "tile": 12
+        "tile": 12,
+        "slug": "marinad-karbonat"
       },
       {
         "name": "Маринад из свиной шеи",
         "price": 800,
         "image": "grill.jpg",
-        "tile": 13
+        "tile": 13,
+        "slug": "marinad-svinaya-sheya"
       },
       {
         "name": "Маринад из курицы",
         "price": 800,
         "image": "grill.jpg",
-        "tile": 14
+        "tile": 14,
+        "slug": "marinad-kuritsa"
       }
-    ]
+    ],
+    "slug": "shashlyk"
   },
   {
     "name": "Салаты",
@@ -332,68 +383,80 @@
       {
         "name": "Цезарь с курицей",
         "price": 450,
-        "image": "13.jpg"
+        "image": "13.jpg",
+        "slug": "tsezar-s-kuritsey"
       },
       {
         "name": "Цезарь с креветками",
         "price": 470,
-        "image": "14.jpg"
+        "image": "14.jpg",
+        "slug": "tsezar-s-krevetkami"
       },
       {
         "name": "Капричезе",
         "price": 450,
         "image": "bread.jpg",
-        "tile": 10
+        "tile": 10,
+        "slug": "kapricheze"
       },
       {
         "name": "Греческий с творожным сыром",
         "price": 450,
         "image": "bread.jpg",
-        "tile": 11
+        "tile": 11,
+        "slug": "grecheskiy-s-tvorozhnym-syrom"
       },
       {
         "name": "Тбилиси",
         "price": 590,
         "image": "bread.jpg",
-        "tile": 12
+        "tile": 12,
+        "slug": "tbilisi"
       },
       {
         "name": "Криспи",
         "price": 450,
         "image": "bread.jpg",
-        "tile": 13
+        "tile": 13,
+        "slug": "krispi"
       },
       {
         "name": "С баклажанами",
         "price": 450,
         "image": "bread.jpg",
-        "tile": 14
+        "tile": 14,
+        "slug": "s-baklazhanami"
       },
       {
         "name": "Гриль-салат с кальмарами",
         "price": 620,
         "image": "bread.jpg",
-        "tile": 15
+        "tile": 15,
+        "slug": "gril-s-kalmarami"
       },
       {
         "name": "Стейк-салат с телячьей вырезкой",
         "price": 679,
         "image": "wraps.jpg",
-        "tile": 14
+        "tile": 14,
+        "slug": "steyk-s-telyachey-vyrezkoy"
       },
       {
         "name": "Барбекю с копчёными колбасками",
         "price": 450,
         "image": "wraps.jpg",
-        "tile": 15
+        "tile": 15,
+        "slug": "barbekyu-s-kolbaskami"
       },
       {
         "name": "С сёмгой и яйцом пашот",
         "price": 750,
         "image": "sweets.jpg",
-        "tile": 15
+        "tile": 15,
+        "slug": "s-semgoy-i-yaytsom-pashot"
       }
-    ]
+    ],
+    "slug": "salaty"
   },
   {
     "name": "Напитки",
@@ -403,75 +466,88 @@
         "name": "Морс клюквенный",
         "price": 150,
         "image": "food.png",
-        "tile": 7
+        "tile": 7,
+        "slug": "klyukvennyy-mors"
       },
       {
         "name": "Домашний лимонад",
         "price": 260,
         "image": "food.png",
-        "tile": 11
+        "tile": 11,
+        "slug": "domashniy-limonad"
       },
       {
         "name": "Бардзими",
         "price": 150,
         "image": "drinks.jpg",
-        "tile": 0
+        "tile": 0,
+        "slug": "bardzimi"
       },
       {
         "name": "Сок 0,4 л",
         "price": 150,
         "image": "drinks.jpg",
-        "tile": 1
+        "tile": 1,
+        "slug": "sok-400ml"
       },
       {
         "name": "Сок 1 л",
         "price": 250,
         "image": "drinks.jpg",
-        "tile": 2
+        "tile": 2,
+        "slug": "sok-1l"
       },
       {
         "name": "Сок Арарат",
         "price": 350,
         "image": "drinks.jpg",
-        "tile": 3
+        "tile": 3,
+        "slug": "sok-ararat"
       },
       {
         "name": "Палпи 0,5 л",
         "price": 110,
         "image": "drinks.jpg",
-        "tile": 4
+        "tile": 4,
+        "slug": "palpi-500ml"
       },
       {
         "name": "Палпи 1 л",
         "price": 140,
         "image": "drinks.jpg",
-        "tile": 5
+        "tile": 5,
+        "slug": "palpi-1l"
       },
       {
         "name": "Кола 0,33 л",
         "price": 110,
         "image": "drinks.jpg",
-        "tile": 6
+        "tile": 6,
+        "slug": "kola-330ml"
       },
       {
         "name": "Кола 1 л",
         "price": 180,
         "image": "drinks.jpg",
-        "tile": 7
+        "tile": 7,
+        "slug": "kola-1l"
       },
       {
         "name": "Минеральная вода в стекле",
         "price": 120,
         "image": "drinks.jpg",
-        "tile": 8
+        "tile": 8,
+        "slug": "mineralnaya-voda"
       },
       {
         "name": "Вода в бутылке",
         "price": 55,
         "image": "food.png",
-        "tile": 13
+        "tile": 13,
+        "slug": "voda-v-butylke"
       }
-    ]
+    ],
+    "slug": "napitki"
   },
   {
     "name": "Шаурма",
@@ -481,57 +557,67 @@
         "name": "Со свининой",
         "price": 300,
         "image": "food.png",
-        "tile": 0
+        "tile": 0,
+        "slug": "so-svininoy"
       },
       {
         "name": "С курицей",
         "price": 300,
         "image": "wraps.jpg",
-        "tile": 0
+        "tile": 0,
+        "slug": "kurinaya-shaurma"
       },
       {
         "name": "Овощная",
         "price": 270,
         "image": "wraps.jpg",
-        "tile": 1
+        "tile": 1,
+        "slug": "ovoshchnaya"
       },
       {
         "name": "Цезарь",
         "price": 300,
         "image": "wraps.jpg",
-        "tile": 2
+        "tile": 2,
+        "slug": "shaurma-tsezar"
       },
       {
         "name": "По-кавказски",
         "price": 300,
         "image": "wraps.jpg",
-        "tile": 3
+        "tile": 3,
+        "slug": "po-kavkazski"
       },
       {
         "name": "Бурум",
         "price": 300,
         "image": "wraps.jpg",
-        "tile": 4
+        "tile": 4,
+        "slug": "burum"
       },
       {
         "name": "Донар",
         "price": 350,
         "image": "wraps.jpg",
-        "tile": 5
+        "tile": 5,
+        "slug": "donar"
       },
       {
         "name": "Гирос в булочке",
         "price": 390,
         "image": "wraps.jpg",
-        "tile": 6
+        "tile": 6,
+        "slug": "giros-v-bulochke"
       },
       {
         "name": "Гирос в лаваше",
         "price": 350,
         "image": "wraps.jpg",
-        "tile": 7
+        "tile": 7,
+        "slug": "giros-v-lavashe"
       }
-    ]
+    ],
+    "slug": "shaurma"
   },
   {
     "name": "Бургеры",
@@ -541,81 +627,95 @@
         "name": "Стейк свиной",
         "price": 540,
         "image": "wraps.jpg",
-        "tile": 8
+        "tile": 8,
+        "slug": "steyk-svinoy"
       },
       {
         "name": "Филе куриное",
         "price": 490,
         "image": "wraps.jpg",
-        "tile": 9
+        "tile": 9,
+        "slug": "kurinoe-file"
       },
       {
         "name": "Шейка свиная",
         "price": 520,
         "image": "wraps.jpg",
-        "tile": 10
+        "tile": 10,
+        "slug": "svinaya-sheyka"
       },
       {
         "name": "Плескавица говяжья",
         "price": 540,
         "image": "wraps.jpg",
-        "tile": 11
+        "tile": 11,
+        "slug": "pleskavitsa-govyazhya"
       },
       {
         "name": "Плескавица куриная",
         "price": 490,
         "image": "wraps.jpg",
-        "tile": 12
+        "tile": 12,
+        "slug": "pleskavitsa-kurinaya"
       },
       {
         "name": "Бургер с говядиной и фри",
         "price": 540,
         "image": "wraps.jpg",
-        "tile": 13
+        "tile": 13,
+        "slug": "s-govyadinoy-i-fri"
       },
       {
         "name": "Бургер куриный",
         "price": 470,
         "image": "food.png",
-        "tile": 1
+        "tile": 1,
+        "slug": "kurinyy"
       },
       {
         "name": "Добавка · жареный омлет",
         "price": 80,
         "image": "sweets.jpg",
-        "tile": 9
+        "tile": 9,
+        "slug": "omlet"
       },
       {
         "name": "Добавка · жареный сулугуни",
         "price": 80,
         "image": "sweets.jpg",
-        "tile": 10
+        "tile": 10,
+        "slug": "suluguni"
       },
       {
         "name": "Добавка · лук фри",
         "price": 40,
         "image": "sweets.jpg",
-        "tile": 11
+        "tile": 11,
+        "slug": "luk-fri"
       },
       {
         "name": "Добавка · сыр",
         "price": 80,
         "image": "sweets.jpg",
-        "tile": 12
+        "tile": 12,
+        "slug": "syr"
       },
       {
         "name": "Добавка · халапеньо",
         "price": 40,
         "image": "sweets.jpg",
-        "tile": 13
+        "tile": 13,
+        "slug": "khalapenyo"
       },
       {
         "name": "Добавка · бекон",
         "price": 80,
         "image": "sweets.jpg",
-        "tile": 14
+        "tile": 14,
+        "slug": "bekon"
       }
-    ]
+    ],
+    "slug": "burgery"
   },
   {
     "name": "Горячее",
@@ -625,27 +725,32 @@
         "name": "Оджахури",
         "price": 550,
         "image": "hot.jpg",
-        "tile": 0
+        "tile": 0,
+        "slug": "odzhakhuri"
       },
       {
         "name": "Жаркое по-кавказски",
         "price": 550,
         "image": "hot.jpg",
-        "tile": 1
+        "tile": 1,
+        "slug": "zharkoe-po-kavkazski"
       },
       {
         "name": "Жаркое по-домашнему",
         "price": 550,
         "image": "hot.jpg",
-        "tile": 2
+        "tile": 2,
+        "slug": "zharkoe-po-domashnemu"
       },
       {
         "name": "Долма со сметанно-чесночным соусом",
         "price": 480,
         "image": "hot.jpg",
-        "tile": 3
+        "tile": 3,
+        "slug": "dolma"
       }
-    ]
+    ],
+    "slug": "goryachee"
   },
   {
     "name": "Закуски",
@@ -655,63 +760,74 @@
         "name": "Картофель фри",
         "price": 260,
         "image": "food.png",
-        "tile": 3
+        "tile": 3,
+        "slug": "kartofel-fri"
       },
       {
         "name": "Картофель по-деревенски",
         "price": 260,
         "image": "hot.jpg",
-        "tile": 8
+        "tile": 8,
+        "slug": "kartofel-po-derevenski"
       },
       {
         "name": "Куриные крылья, 6 шт.",
         "price": 400,
         "image": "hot.jpg",
-        "tile": 9
+        "tile": 9,
+        "slug": "kurinye-krylya-6-sht"
       },
       {
         "name": "Креветки темпура, 7 шт.",
         "price": 570,
         "image": "hot.jpg",
-        "tile": 10
+        "tile": 10,
+        "slug": "krevetki-tempura"
       },
       {
         "name": "Наггетсы, 6 шт.",
         "price": 240,
         "image": "hot.jpg",
-        "tile": 11
+        "tile": 11,
+        "slug": "naggetsy-6-sht"
       },
       {
         "name": "Наггетсы, 9 шт.",
         "price": 330,
         "image": "hot.jpg",
-        "tile": 12
+        "tile": 12,
+        "slug": "naggetsy-9-sht"
       },
       {
         "name": "Гренки чесночные",
         "price": 220,
         "image": "hot.jpg",
-        "tile": 13
+        "tile": 13,
+        "slug": "grenki-chesnochnye"
       },
       {
         "name": "Жареный сулугуни",
         "price": 440,
         "image": "hot.jpg",
-        "tile": 14
+        "tile": 14,
+        "slug": "zharenyy-suluguni"
       },
       {
         "name": "Сырная тарелка",
         "price": 600,
         "image": "hot.jpg",
-        "tile": 15
+        "tile": 15,
+        "slug": "syrnaya-tarelka"
       },
       {
         "name": "Овощная нарезка",
         "price": 400,
         "image": "grill.jpg",
-        "tile": 15
+        "tile": 15,
+        "slug": "ovoshchnaya-narezka"
       }
-    ]
+    ],
+    "slug": "zakuski"
   },
   {
     "name": "Супы",
@@ -721,27 +837,32 @@
         "name": "Харчо",
         "price": 470,
         "image": "hot.jpg",
-        "tile": 4
+        "tile": 4,
+        "slug": "kharcho"
       },
       {
         "name": "Солянка",
         "price": 490,
         "image": "hot.jpg",
-        "tile": 5
+        "tile": 5,
+        "slug": "solyanka"
       },
       {
         "name": "Лагман",
         "price": 490,
         "image": "hot.jpg",
-        "tile": 6
+        "tile": 6,
+        "slug": "lagman"
       },
       {
         "name": "Том-ям",
         "price": 660,
         "image": "hot.jpg",
-        "tile": 7
+        "tile": 7,
+        "slug": "tom-yam"
       }
-    ]
+    ],
+    "slug": "supy"
   },
   {
     "name": "Чай и кофе",
@@ -751,64 +872,75 @@
         "name": "Эспрессо",
         "price": 100,
         "image": "drinks.jpg",
-        "tile": 9
+        "tile": 9,
+        "slug": "espresso"
       },
       {
         "name": "Американо",
         "price": 180,
         "image": "drinks.jpg",
-        "tile": 10
+        "tile": 10,
+        "slug": "amerikano"
       },
       {
         "name": "Латте",
         "price": 250,
         "image": "drinks.jpg",
-        "tile": 11
+        "tile": 11,
+        "slug": "latte"
       },
       {
         "name": "Капучино",
         "price": 230,
         "image": "food.png",
-        "tile": 5
+        "tile": 5,
+        "slug": "kapuchino"
       },
       {
         "name": "Какао",
         "price": 120,
         "image": "drinks.jpg",
-        "tile": 12
+        "tile": 12,
+        "slug": "kakao"
       },
       {
         "name": "Холодный кофе",
         "price": 250,
         "image": "drinks.jpg",
-        "tile": 13
+        "tile": 13,
+        "slug": "kholodnyy-kofe"
       },
       {
         "name": "Ваниль карамель",
         "price": 250,
         "image": "drinks.jpg",
-        "tile": 14
+        "tile": 14,
+        "slug": "vanil-karamel"
       },
       {
         "name": "Апельсиновый бамбл",
         "price": 270,
         "image": "drinks.jpg",
-        "tile": 15
+        "tile": 15,
+        "slug": "apelsinovyy-bambl"
       },
       {
         "name": "Чай облепиховый",
         "price": 330,
         "image": "food.png",
-        "tile": 12
+        "tile": 12,
+        "slug": "oblepikhovyy-chay"
       },
       {
         "name": "Молочный улун",
         "price": 330,
         "image": "oolong.jpg",
         "tile": 0,
-        "columns": 1
+        "columns": 1,
+        "slug": "molochnyy-ulun"
       }
-    ]
+    ],
+    "slug": "chay-i-kofe"
   },
   {
     "name": "Десерты",
@@ -818,62 +950,73 @@
         "name": "Чизкейк",
         "price": 300,
         "image": "food.png",
-        "tile": 6
+        "tile": 6,
+        "slug": "chizkeyk"
       },
       {
         "name": "Чизкейк «Дубайский шоколад»",
         "price": 350,
         "image": "sweets.jpg",
-        "tile": 0
+        "tile": 0,
+        "slug": "chizkeyk-dubayskiy-shokolad"
       },
       {
         "name": "Мужской идеал",
         "price": 250,
         "image": "sweets.jpg",
-        "tile": 1
+        "tile": 1,
+        "slug": "muzhskoy-ideal"
       },
       {
         "name": "Пахлава",
         "price": 250,
         "image": "sweets.jpg",
-        "tile": 2
+        "tile": 2,
+        "slug": "pakhlava"
       },
       {
         "name": "Наполеон",
         "price": 180,
         "image": "sweets.jpg",
-        "tile": 3
+        "tile": 3,
+        "slug": "napoleon"
       },
       {
         "name": "Миндальный торт",
         "price": 300,
         "image": "sweets.jpg",
-        "tile": 4
+        "tile": 4,
+        "slug": "mindalnyy-tort"
       },
       {
         "name": "Шу",
         "price": 180,
         "image": "sweets.jpg",
-        "tile": 5
+        "tile": 5,
+        "slug": "shu"
       },
       {
         "name": "Варенье из белой вишни",
         "price": 120,
         "image": "sweets.jpg",
-        "tile": 6
+        "tile": 6,
+        "slug": "varenye-belaya-vishnya"
       },
       {
         "name": "Варенье из орехов",
         "price": 120,
         "image": "sweets.jpg",
-        "tile": 7
+        "tile": 7,
+        "slug": "varenye-orekhi"
       },
       {
         "name": "Варенье из инжира",
         "price": 120,
         "image": "sweets.jpg",
-        "tile": 8
+        "tile": 8,
+        "slug": "varenye-inzhir"
       }
-    ]
+    ],
+    "slug": "deserty"
   }
 ]

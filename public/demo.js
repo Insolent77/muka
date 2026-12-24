@@ -1,6 +1,41 @@
 // Presentation only. No account, order or payment requests leave the browser.
 const SESSION='muka.demo.phone', ORDERS='muka.demo.orders', CART='muka.demo.cart'
 const sample='+70000000001'
+// The same dialog can be opened from any page or from its own static URL.
+const overlayPaths=['profile/','checkout/']
+// After a full reload the underlying page is the home template.
+if(overlayPaths.includes(currentPath()))history.replaceState(null,'',location.href)
+function openOverlay(path){
+ if(currentPath()===path)return
+ const target=new URL(path,root)
+ if(overlayPaths.includes(currentPath()))history.replaceState(history.state,'',target)
+ else history.pushState({overlay:true},'',target)
+}
+function leaveOverlay(){
+ if(!overlayPaths.includes(currentPath()))return
+ if(history.state?.overlay)history.back()
+ else{
+  history.replaceState(null,'',root)
+  document.title='MUKA Pizza — кафе и доставка на Бору'
+  $('nav a[href="./"]').setAttribute('aria-current','page')
+ }
+}
+function restoreOverlay(){
+ if(!menu.length)return
+ const path=currentPath()
+ if(!overlayPaths.includes(path)){
+  if(dialog.open)dialog.close()
+  return
+ }
+ box.hidden=true
+ save()
+ if(path==='profile/')profile()
+ else if(!total()){
+  screen('Корзина пока пуста','<a class="red" href="menu/">Выбрать блюда</a>')
+ }else if(session())checkout()
+ else choosePath()
+}
+addEventListener('popstate',restoreOverlay)
 const session=()=>localStorage.getItem(SESSION)
 const orders=()=>JSON.parse(localStorage.getItem(ORDERS)||'[]')
 const validQty=q=>Number.isInteger(q)&&q>0&&q<=99
@@ -18,6 +53,7 @@ function loadBasket(){
 function syncDemo(){
  if(!menu.length)return
  loadBasket()
+ if(overlayPaths.includes(currentPath()))return restoreOverlay()
  if(dialog.open)dialog.close()
  if(!box.hidden)basket()
  else save()
@@ -29,13 +65,14 @@ function cartActions(warning=''){
  const empty=!total()
  $('#summary').innerHTML=`
  ${warning?'<p role="status" class="notice">'+safe(warning)+'</p>':''}
- ${empty?'<p>Корзина пока пуста. <a href="menu.html">Выбрать блюда →</a></p>':'<div class="title">Итого <strong>'+money(total())+'</strong></div>'}
+ ${empty?'<p>Корзина пока пуста. <a href="menu/">Выбрать блюда →</a></p>':'<div class="title">Итого <strong>'+money(total())+'</strong></div>'}
  <button class="red" id="checkout" ${empty?'disabled':''}>Оформить заказ</button>
  <button class="outline" data-call>Позвонить в кафе</button>
  <small>Деморежим · без оплаты и звонков</small>`
  $('#checkout').onclick=()=>{
   if(!total())return
   closeCart()
+  openOverlay('checkout/')
   if(session())checkout()
   else choosePath()
  }
@@ -57,7 +94,10 @@ function screen(title,content){
  $('#modal-title').focus({preventScroll:true})
 }
 dialog.addEventListener('close',()=>{
- if(!dialog.open)panel.replaceChildren()
+ if(!dialog.open){
+  panel.replaceChildren()
+  leaveOverlay()
+ }
 })
 function choosePath(){
  screen('Оформление заказа',`${notice}
@@ -254,6 +294,7 @@ function repeatOrder(order){
  $('#cancel').onclick=profile
 }
 function profile(){
+ openOverlay('profile/')
  const phone=session()
  if(!phone)return login()
  const mine=orders().filter(o=>o.phone===phone)
@@ -262,7 +303,7 @@ function profile(){
  <h3>Мои заказы</h3>${mine.map((o,i)=>`<section class="past">
  <div class="title"><strong>№ ${safe(o.id)}</strong><small>${new Date(o.date).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})}</small></div>
  <p>${safe(o.mode)} · ${safe(o.payment)}</p><span class="success">${o.paid?'Оплачено · тест':'Не оплачено'}</span>
- ${receipt(o.items,o.sum)}<button class="outline" data-repeat="${i}">Повторить заказ</button></section>`).join('')||'<p>Заказов пока нет.</p><a class="red" href="menu.html">Открыть меню</a>'}
+ ${receipt(o.items,o.sum)}<button class="outline" data-repeat="${i}">Повторить заказ</button></section>`).join('')||'<p>Заказов пока нет.</p><a class="red" href="menu/">Открыть меню</a>'}
  ${clearButton}`)
  $('#logout').onclick=()=>{
   localStorage.removeItem(SESSION)
