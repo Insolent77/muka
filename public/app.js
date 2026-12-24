@@ -20,7 +20,11 @@ function show(html){
  dialog.scrollTop=0
 }
 $('#close').onclick=()=>dialog.close()
-dialog.onclick=e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left)dialog.close()}
+dialog.onclick=e=>{
+ if(e.target!==dialog)return
+ const r=dialog.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+}
 const box=$('#cart'), params=new URLSearchParams(location.search)
 const route=i=>'menu.html?category='+i
 const icons=[4.4,23.1,41,59,77.4,95.1]
@@ -72,6 +76,47 @@ function gallery(c){
  if(!c.photos.length)return ''
  return '<h2>Из кухни MUKA</h2><p>Фото раздела «'+c.name+'» из ВКонтакте</p><div class="photos">'+c.photos.map(n=>'<img loading="lazy" src="'+n+'.jpg" alt="'+c.name+'" data-photo="'+n+'" tabindex="0">').join('')+'</div>'
 }
+function openGallery(thumbnail){
+ const slides=[...thumbnail.closest('.photos').querySelectorAll('[data-photo]')]
+ let index=slides.indexOf(thumbnail)
+ const arrow=(step,label)=>`<button class="slide-arrow" data-step="${step}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>`
+ show(`<div class="viewer">
+  <h2>MUKA <small aria-live="polite"></small></h2>
+  <div class="stage">
+   <img alt="" draggable="false">
+   ${slides.length>1?arrow(-1,'Предыдущее фото')+arrow(1,'Следующее фото'):''}
+  </div>
+ </div>`)
+ const stage=$('.stage'), image=stage.querySelector('img')
+ function change(step){
+  index=(index+step+slides.length)%slides.length
+  image.src=slides[index].src
+  image.alt=slides[index].alt
+  $('.viewer small').textContent=(index+1)+' / '+slides.length
+  if(step&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   image.animate([{opacity:.4,transform:'translateX('+step*12+'px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'})
+  }
+ }
+ change(0)
+ if(slides.length<2)return
+ stage.querySelectorAll('button').forEach(button=>button.onclick=()=>change(+button.dataset.step))
+ dialog.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault()
+   change(e.key==='ArrowLeft'?-1:1)
+  }
+ }
+ dialog.addEventListener('close',()=>{dialog.onkeydown=null},{once:true})
+ let start
+ image.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+ image.ontouchcancel=()=>{start=null}
+ image.ontouchend=e=>{
+  if(!start)return
+  const end=e.changedTouches[0], dx=end.clientX-start.clientX, dy=end.clientY-start.clientY
+  start=null
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5)change(dx<0?1:-1)
+ }
+}
 function detail(){
  const k=params.get('id')
  if(!/^\d+-\d+$/.test(k)||!dish(k)){
@@ -122,7 +167,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('[data-cat],[data-inc],[data-dec],[data-photo]')
  if(!t)return
  const {cat,inc,dec,photo}=t.dataset
- if(photo)return show(`<h2>MUKA</h2><img src="${photo}.jpg" alt="Фото блюда">`)
+ if(photo)return openGallery(t)
  if(cat!==undefined){
  active=+cat;$('#search').value='';render()
  $('#tabs .selected').scrollIntoView({block:'nearest',inline:'center'})

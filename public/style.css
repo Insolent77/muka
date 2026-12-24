@@ -63,6 +63,24 @@ body:has(dialog[open]){overflow:hidden}
 #close{position:absolute;right:12px;top:8px;font-size:30px}
 dialog h2{font-size:38px;margin:0 25px 20px 0}
 dialog img{width:100%;max-height:70vh;object-fit:contain}
+dialog:has(.viewer){width:min(720px,94vw);padding:0;overflow:visible;background:transparent}
+.viewer{margin:0 62px;background:var(--bg);border-radius:24px;padding:22px}
+.viewer h2{display:flex;align-items:center;gap:16px;margin:0 40px 16px 0;font-size:30px}
+.viewer small{font:16px 'Segoe UI',sans-serif;letter-spacing:0}
+dialog:has(.viewer) #close{right:74px;top:7px;line-height:1;width:44px;height:44px}
+.stage{position:relative}
+.stage img{display:block;height:min(62dvh,460px);touch-action:pan-y pinch-zoom;border-radius:12px;user-select:none}
+.slide-arrow{position:absolute;top:calc(50% - 23px);left:-82px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--bg);box-shadow:0 3px 16px #28171330}
+.slide-arrow[data-step="1"]{left:auto;right:-82px}
+.slide-arrow[data-step="1"] svg{transform:rotate(180deg)}
+.slide-arrow:hover{background:var(--red);color:white}
+@media(max-width:680px){
+ .viewer{margin:0;padding:16px}
+ dialog:has(.viewer) #close{right:10px}
+ .slide-arrow{left:-10px}
+ .slide-arrow[data-step="1"]{right:-10px}
+ .stage img{height:min(62dvh,105vw)}
+}
 dialog .red{width:100%;margin-top:16px}
 form{display:grid;gap:12px}
 form input[type=radio]{width:auto;accent-color:var(--red)}
