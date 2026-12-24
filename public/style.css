@@ -197,3 +197,65 @@ body:not(.index) .logo{width:70px}
 #tabs .icon,#tabs .art{width:32px}
 }
 @media(max-width:370px){nav{font-size:14px}#cart{font-size:14px}.card a{font-size:16px}.line .picture{width:40px}}
+#profile{position:relative}
+#profile.logged::after{content:'';position:absolute;right:3px;top:3px;background:#578254;border:2px solid var(--bg);border-radius:50%;width:9px;height:9px}
+button:disabled,button:disabled:hover{opacity:.52;cursor:not-allowed;transform:none}
+.outline,.link,.demo .red,#summary .red{font-size:16px;min-height:44px;font-weight:600}
+.outline{color:#ae3832;border:1px solid #dca49d;border-radius:32px;width:100%;margin-top:10px;padding:10px}
+.outline:hover{background:#ffede7}
+.link{padding:5px 0;text-decoration:underline;text-underline-offset:4px;color:#a9362e}
+#summary>small{font-size:13px;text-align:center;margin-top:8px}
+#summary p a{color:var(--red)}
+#cart{max-height:min(680px,92dvh);overflow:auto}
+#lines:not(:empty){min-height:92px}
+.line a{min-width:0;overflow-wrap:anywhere}
+dialog:has(.demo){font-size:16px;overscroll-behavior:contain}
+dialog:has(.demo) #close{line-height:1;width:44px;height:44px;border-radius:50%;background:var(--bg);top:10px;right:8px;z-index:3}
+dialog:has(.demo){padding:0}
+dialog:has(.demo) #panel{max-height:80dvh;overflow-y:auto;scrollbar-width:thin;padding:0 clamp(16px,4vw,30px) 20px}
+dialog:has(.demo) [role=alert]:not(:empty){margin:0;padding:8px 20px;font-size:14px}
+.demo h2{position:sticky;top:0;z-index:2;background:var(--bg);padding:18px 34px 14px 0;margin:0;outline:none}
+.demo h3{font:normal 30px Georgia,serif;letter-spacing:-.03em;margin:20px 0 12px}
+.demo p{margin:12px 0}
+.demo .title{flex-wrap:wrap;gap:4px 12px}
+.demo .title strong{font-size:18px}
+.demo small{font-size:14px}
+.demo>small{margin-top:12px}
+.notice,.success{border-radius:16px;background:#f7e9dd;padding:12px 15px;font-size:14px}
+.success{background:#e5efde;color:#345735;font-weight:600;display:inline-block}
+.pin{font-size:20px;letter-spacing:.14em;color:#a9362e}
+.demo form{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:12px}
+.demo label,.demo legend{font-weight:600;font-size:15px;min-width:0}
+.demo label small{display:inline;font-weight:400}
+.demo input,.demo textarea{margin-top:5px;font-weight:400;font-size:16px;display:block;padding:11px 12px;border-radius:13px}
+.demo textarea{resize:vertical;min-height:66px}
+.demo input[readonly]{background:#f6eee7}
+.demo .fields,.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.demo fieldset{margin:0;padding:0;border:0;min-width:0}
+.demo legend{padding:0;margin-bottom:6px}
+.options{background:#f2e7dd;border-radius:16px;padding:4px;gap:2px}
+.options label{display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:44px;position:relative;border-radius:13px;color:#64473c;transition:background .2s}
+.options input{position:absolute;opacity:0}
+.options label:has(:checked){background:white;color:#ae3832;box-shadow:0 2px 6px #50211313}
+.options label:has(:focus-visible){outline:2px solid var(--red)}
+.demo form button{margin:0}
+.receipt{background:white;border:1px solid var(--line);border-radius:16px;padding:2px 14px}
+.entry,.receipt .title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0}
+.entry{border-bottom:1px solid var(--line);font-size:15px}
+.entry span{min-width:0}
+.entry strong,.receipt strong{white-space:nowrap}
+.entry small{font-size:13px;margin-top:3px}
+.past{padding:16px 0;border-top:1px solid var(--line)}
+.past .receipt{margin-top:10px}
+.past p{margin:5px 0}
+@media(max-width:550px){
+ .demo .fields{grid-template-columns:1fr}
+ .demo h2{font-size:32px}
+ .demo button.red{padding:10px 12px}
+ .options label{font-size:14px}
+ .demo .title strong{font-size:16px}
+ .receipt{padding:0 10px}
+ .entry{font-size:14px}
+ #basket{padding:9px 14px;white-space:nowrap}
+ #profile{padding:10px}
+}

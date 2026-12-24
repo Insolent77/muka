@@ -1,1 +1,10 @@
-{"name":"muka","private":true,"scripts":{"start":"node server.js","orders":"node server.js orders"},"engines":{"node":">=24"}}
+{
+  "name": "muka",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/demo.cjs"
+  },
+  "devDependencies": {"playwright": "^1.55.1"},
+  "engines": {"node": ">=24"}
+}
