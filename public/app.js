@@ -185,20 +185,22 @@ async function init(){
  $('nav a[href="'+navLink+'"]')?.setAttribute('aria-current',categorySlug?'location':'page')
  const topLink=$('footer a[href="#top"]')
  if(topLink)topLink.onclick=e=>{e.preventDefault();window.scrollTo(0,0)}
- menu=await (await fetch('public/menu.json',{cache:'no-cache'})).json()
- active=categorySlug?menu.findIndex(c=>c.slug===categorySlug):0
- loadBasket()
- if($('#categories'))$('#categories').innerHTML=menu.slice(0,6).map((c,i)=>`<a href="${route(i)}" style="--i:${i}">${icon(i)}${c.name}</a>`).join('')
  if($('#search')){
- $('#search').value=params.get('q')||''
+ if(!$('#search').value)$('#search').value=params.get('q')||''
  $('#search').oninput=()=>{
   const url=new URL(location.href)
   const query=$('#search').value.trim()
   if(query)url.searchParams.set('q',query)
   else url.searchParams.delete('q')
   history.replaceState(null,'',url)
-  render()
+  if(menu.length)render()
  }
+ }
+ menu=await (await fetch('public/menu.json',{cache:'no-cache'})).json()
+ active=categorySlug?menu.findIndex(c=>c.slug===categorySlug):0
+ loadBasket()
+ if($('#categories'))$('#categories').innerHTML=menu.slice(0,6).map((c,i)=>`<a href="${route(i)}" style="--i:${i}">${icon(i)}${c.name}</a>`).join('')
+ if($('#search')){
  render()
  const tab=$('#tabs .selected')
  if(tab&&innerWidth<=950)$('#tabs').scrollLeft=tab.offsetLeft-16
