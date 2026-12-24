@@ -1,4 +1,6 @@
 const $=s=>document.querySelector(s), dialog=$('dialog'), panel=$('#panel')
+const staticSite=location.hostname.endsWith('.github.io')
+if(staticSite) $('#profile').hidden=true
 let menu=[],active=0,cart=JSON.parse(localStorage.getItem('basket')||'{}'),me={},pending=false
 const money=n=>n.toLocaleString('ru-RU')+' ₽'
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -100,6 +102,11 @@ function basket(){
  box.hidden=false
  $('#lines').innerHTML=Object.entries(cart).map(([k,q])=>`<div class="line"><a href="dish.html?id=${k}"><div class="picture">${visual(k)}</div><span><small>${menu[split(k)[0]].name}</small>${dish(k).name}</span></a><strong>${money(dish(k).price*q)}</strong>${controls(k)}</div>`).join('')
  $('#summary').innerHTML=total()?`<div class="title">Сумма блюд <strong>${money(total())}</strong></div><button class="red" id="checkout">${me.email?'Оформить заказ':'Заказать без профиля'}</button>${me.email?'':'<button id="signin">Войти или зарегистрироваться</button>'}`:'<p>Здесь появятся выбранные блюда.</p><a class="red" href="menu.html">Выбрать блюда</a>'
+ if(staticSite && total()){
+  $('#summary').innerHTML=`<div class="title">Сумма блюд <strong>${money(total())}</strong></div>
+  <p>Заказ по телефону. Назовите блюда из корзины и уточните условия доставки.</p>
+  <a class="red" href="tel:+79050145550">Позвонить +7 (905) 014-55-50</a>`
+ }
  if($('#checkout'))$('#checkout').onclick=()=>{closeCart();checkout()}
  if($('#signin'))$('#signin').onclick=()=>{closeCart();account(false,true)}
  save()
@@ -186,7 +193,7 @@ function checkout(){
 }
 async function init(){
  menu=await (await fetch('menu.json')).json()
- $('nav a[href="'+(location.pathname.slice(1)||'/')+'"]')?.setAttribute('aria-current','page')
+ $('nav a[href="'+(location.pathname.split('/').pop()||'index.html')+'"]')?.setAttribute('aria-current','page')
  if($('#categories'))$('#categories').innerHTML=menu.slice(0,6).map((c,i)=>`<a href="${route(i)}" style="--i:${i}">${icon(i)}${c.name}</a>`).join('')
  if($('#search')){
  active=menu[+params.get('category')]?+params.get('category'):0
@@ -197,9 +204,14 @@ async function init(){
  if(tab&&innerWidth<=950)$('#tabs').scrollLeft=tab.offsetLeft-16
  }
  if($('#detail'))detail()
- save();me=await api('me')
+ save()
+ if(!staticSite)me=await api('me')
 }
 addEventListener('pageshow',e=>{
- if(e.persisted){cart=JSON.parse(localStorage.getItem('basket')||'{}');closeCart();api('me').then(data=>me=data)}
+ if(e.persisted){
+  cart=JSON.parse(localStorage.getItem('basket')||'{}')
+  closeCart()
+  if(!staticSite)api('me').then(data=>me=data)
+ }
 })
 init().catch(()=>show('Не удалось загрузить сайт. Обновите страницу.'))
