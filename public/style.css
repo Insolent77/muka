@@ -260,6 +260,11 @@ dialog:has(.demo) [role=alert]:not(:empty){margin:0;padding:8px 20px;font-size:1
 .past summary small{display:block;color:#765c53;font-size:14px}
 .state{background:#f9eee2;color:#85472b;font-weight:600;justify-self:start;border-radius:20px;padding:5px 12px;font-size:14px}
 .past .outline{width:auto;padding-inline:20px}
+.repeat-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.repeat-options p{width:100%;font-size:15px}
+.repeat-options button{min-height:44px;margin:0}
+.repeat-options .link{padding-inline:14px}
+@media(max-width:650px){.repeat-options button{width:100%}}
 .past .entry .picture{width:clamp(48px,10vw,76px);flex:none;aspect-ratio:1}
 .past .entry .art{width:100%}
 .past .entry span{flex:1}

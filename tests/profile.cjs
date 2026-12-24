@@ -28,6 +28,7 @@ async function scenario(browser,width){
    await click('#checkout')
    await click('#guest')
    await click('#fill')
+   await page.fill('input[name=name]','Тестовый гость <Мука>')
    if(key==='0-4')await click('label:has([value="Самовывоз"])')
    await page.fill('[name=note]','Без приборов')
    await click('#pay')
@@ -39,12 +40,14 @@ async function scenario(browser,width){
   await click('[data-order="1001"] summary')
   const delivery=page.locator('[data-order="1001"]')
   assert.match(await delivery.innerText(),/Примерная/)
+  assert.match(await delivery.innerText(),/Тестовый гость <Мука>/)
   assert.match(await delivery.innerText(),/Без приборов/)
   assert(await delivery.locator('.picture').isVisible())
   const staff=await context.newPage()
   await staff.goto(base+'staff/')
   await staff.locator('select').nth(1).selectOption('Готовится')
   await delivery.getByText('Готовится').waitFor()
+  await staff.close()
   assert(await delivery.locator('.entry').isVisible())
   await click('[data-order="1001"] summary')
   assert(!await delivery.locator('.entry').isVisible())
@@ -57,8 +60,19 @@ async function scenario(browser,width){
   await page.goBack()
   await history()
   await click('[data-repeat="0"]')
+  await page.waitForSelector('.repeat-options')
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await click('[data-action="cancel"]')
+  assert.equal((await page.innerText('#basket span')).replace(/\s/g,''),'730₽')
+  await click('[data-repeat="0"]')
+  await click('[data-action="add"]')
   await page.waitForSelector('#cart .line:nth-child(2)')
   assert.equal((await page.innerText('#cart h2')).replace(/\s/g,''),'Корзина—1520₽')
+  await click('#dismiss')
+  await click('[data-repeat="0"]')
+  await click('[data-action="replace"]')
+  await page.waitForSelector('#cart .line')
+  assert.equal((await page.innerText('#cart h2')).replace(/\s/g,''),'Корзина—790₽')
   await click('#dismiss')
   await click('#logout')
   await login('+70000000002')
@@ -74,6 +88,7 @@ async function scenario(browser,width){
 }
 ;(async()=>{
  const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||undefined})
- try{for(const batch of [[320,360,390],[430,768,1440]])await Promise.all(batch.map(w=>scenario(b,w)))}
+ const batches=process.env.FULL_PROFILE?[[390,1366],[320,360],[430,768,1440]]:[[390,1366]]
+ try{for(const batch of batches)await Promise.all(batch.map(w=>scenario(b,w)))}
  finally{await b.close()}
 })()

@@ -39,7 +39,7 @@ addEventListener('popstate',restoreOverlay)
 const session=()=>localStorage.getItem(SESSION)
 const orders=()=>JSON.parse(localStorage.getItem(ORDERS)||'[]')
 const validQty=q=>Number.isInteger(q)&&q>0&&q<=99
-const notice='<p class="notice"><b>Деморежим</b> · Только вымышленные данные. Адрес и комментарий останутся в этом браузере. Заказ не отправится в кафе, деньги не спишутся.</p>'
+const notice='<p class="notice"><b>Деморежим</b> · Только вымышленные данные. Имя, телефон, адрес и комментарий сохранятся в этом браузере. Заказ не отправится в кафе, деньги не спишутся.</p>'
 
 function storeBasket(){
  localStorage.setItem(CART,JSON.stringify(cart))
@@ -254,7 +254,7 @@ function checkout(){
   const history=orders()
   const id=(history[0]?.id||1000)+1
   const mode=fields.mode.value
-  const order={id,phone,date:new Date().toISOString(),items,sum,mode,payment:fields.payment.value,paid:true,
+  const order={id,phone,name:fields.name.value.trim(),date:new Date().toISOString(),items,sum,mode,payment:fields.payment.value,paid:true,
    status:'Новый',deliveryFee:0,address:mode==='Доставка'?fields.address.value.trim():'',note:fields.note.value.trim()}
   localStorage.setItem(ORDERS,JSON.stringify([order,...history]))
   cart={}
@@ -291,26 +291,49 @@ function itemKey(item){
  const j=menu[i]?.items.findIndex(d=>item.slug?d.slug===item.slug:d.name===item.name)
  return j>=0?i+'-'+j:null
 }
-function repeatOrder(order){
- function add(){
+function repeatOrder(order,button,action){
+ function apply(){
   loadBasket()
+  if(session()!==normalizePhone(order.phone))return renderAccount()
+  if(!action&&total()){
+   const choices=document.createElement('div')
+   choices.className='repeat-options'
+   choices.innerHTML='<p>В корзине уже есть блюда на '+money(total())+'. При замене они будут удалены.</p>'+
+    '<button class="red" data-action="add">Добавить к корзине</button>'+
+    '<button class="outline" data-action="replace">Заменить</button>'+
+    '<button class="link" data-action="cancel">Отмена</button>'
+   button.hidden=true
+   button.after(choices)
+   choices.querySelector('button').focus()
+   choices.onclick=e=>{
+    const choice=e.target.dataset.action
+    if(!choice)return
+    choices.remove()
+    button.hidden=false
+    button.focus({preventScroll:true})
+    if(choice!=='cancel')repeatOrder(order,button,choice)
+   }
+   return
+  }
+  const next=action==='replace'?{}:{...cart}
   const missing=[],warnings=[]
   for(const item of order.items){
    const key=itemKey(item)
    if(!key||!validQty(item.qty)){missing.push(item.name);continue}
    const price=dish(key).price
    if(price!==item.price)warnings.push(`${item.name}: цена изменилась с ${money(item.price)} до ${money(price)}.`)
-   const count=(cart[key]||0)+item.qty
+   const count=(next[key]||0)+item.qty
    if(count>99)warnings.push(item.name+': в корзине максимум 99 шт.')
-   cart[key]=Math.min(99,count)
+   next[key]=Math.min(99,count)
   }
   if(missing.length)warnings.push('Больше нет в меню: '+missing.join(', ')+'.')
+  if(Object.keys(next).length)cart=next
   storeBasket()
   basket()
   cartActions(warnings.join(' '))
  }
- if(navigator.locks)navigator.locks.request(CART,add)
- else add()
+ if(navigator.locks)navigator.locks.request(CART,apply)
+ else apply()
 }
 function orderDetails(o){
  const delivery=o.mode==='Доставка'
@@ -321,7 +344,8 @@ function orderDetails(o){
    <strong>${money(item.qty*item.price)}</strong></div>`
  }).join('')
  return `<div class="order-body">${entries}
- <dl>${delivery?'<dt>Адрес</dt><dd>'+safe(o.address||'Не сохранён')+'</dd>':''}
+ <dl><dt>Имя</dt><dd>${safe(o.name||'Не сохранено')}</dd>
+ ${delivery?'<dt>Адрес</dt><dd>'+safe(o.address||'Не сохранён')+'</dd>':''}
  <dt>Комментарий</dt><dd>${safe(o.note===undefined?'Не сохранён':o.note||'Без комментария')}</dd>
  <dt>Оплата</dt><dd>${safe(o.payment)} · ${o.paid?'Оплачено (тест)':'Не оплачено'}</dd>
  <dt>Доставка</dt><dd>${money(Number(o.deliveryFee??0))}</dd>
@@ -361,7 +385,7 @@ function renderAccount(){
   renderAccount()
  }
  $('#clear').onclick=confirmClear
- account.querySelectorAll('[data-repeat]').forEach(btn=>btn.onclick=()=>repeatOrder(mine[btn.dataset.repeat]))
+ account.querySelectorAll('[data-repeat]').forEach(btn=>btn.onclick=()=>repeatOrder(mine[btn.dataset.repeat],btn))
 }
 function renderStaff(){
  const list=orders()
