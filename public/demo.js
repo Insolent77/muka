@@ -360,8 +360,8 @@ function orderCard(o,i,opened){
  <span class="state">${safe(o.status||'Новый')}</span>
  <span>${safe(o.mode)}<small>${count} ${word}</small></span>
  <strong>${money(Number(o.sum))}</strong></summary>
- ${orderDetails(o)}</details>
- <button class="outline" data-repeat="${i}">Повторить заказ</button></article>`
+ ${orderDetails(o)}
+ <button class="outline" data-repeat="${i}">Повторить заказ</button></details></article>`
 }
 function renderAccount(){
  if(!menu.length||currentPath()==='checkout/')return
