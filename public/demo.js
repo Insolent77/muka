@@ -75,6 +75,7 @@ function cartActions(warning=''){
  ${empty?'<p>Корзина пока пуста. <a href="menu/">Выбрать блюда →</a></p>':''}
  <button class="red" id="checkout" ${empty?'disabled':''}>Оформить заказ</button>
  <button class="outline" data-call>Позвонить в кафе</button>
+ <div class="free-delivery">Бесплатная доставка</div>
  <small>Деморежим · без оплаты и звонков</small>`
  $('#checkout').onclick=()=>{
   if(!total())return
