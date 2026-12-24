@@ -33,7 +33,7 @@ for(const category of menu){
 page('delivery/','delivery','Доставка')
 page('about/','about','О кафе')
 page('profile/','profile','Личный кабинет')
-page('staff/','staff','Панель сотрудника')
+pages.set('staff/',templates.staff)
 page('checkout/','index','Оформление заказа')
 for(const [path,html] of pages){
  fs.mkdirSync(path,{recursive:true})

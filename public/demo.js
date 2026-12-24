@@ -148,7 +148,7 @@ function bindPhone(field){
 }
 function handleForm(fn,container=panel){
  const form=container.querySelector('form')
- form.onsubmit=e=>{
+ form.onsubmit=async e=>{
   e.preventDefault()
   const tel=form.elements.phone
   const phone=tel&&normalizePhone(tel.value)
@@ -157,7 +157,7 @@ function handleForm(fn,container=panel){
    tel.reportValidity()
    return
   }
-  try{fn(form.elements,phone)}
+  try{await fn(form.elements,phone)}
   catch(err){
    (container.querySelector('[role=alert]')||$('dialog [role=alert]')).textContent='Не удалось сохранить данные. Проверьте доступ к хранилищу браузера.'
    console.error(err)
@@ -247,13 +247,13 @@ function checkout(){
   $('#pickup').hidden=!pickup
  }
  $('#back').onclick=basket
- handleForm((fields,phone)=>{
+ function pay(fields,phone){
   if(session()!==user||!total()||JSON.stringify(cart)!==localStorage.getItem(CART)){
    syncDemo()
    return
   }
   const history=orders()
-  const id=(history[0]?.id||1000)+1
+  const id=history.reduce((max,o)=>Math.max(max,Number(o.id)),1000)+1
   const mode=fields.mode.value
   const order={id,phone,name:fields.name.value.trim(),date:new Date().toISOString(),items,sum,mode,payment:fields.payment.value,paid:true,
    status:'Новый',deliveryFee:0,address:mode==='Доставка'?fields.address.value.trim():'',note:fields.note.value.trim()}
@@ -269,6 +269,10 @@ function checkout(){
   <button class="outline" id="done">Готово</button>`)
   $('#history').onclick=()=>location.replace(new URL('profile/',root))
   $('#done').onclick=()=>dialog.close()
+ }
+ handleForm((fields,phone)=>{
+  const submit=()=>{if(form.isConnected)pay(fields,phone)}
+  return navigator.locks?navigator.locks.request(ORDERS,submit):submit()
  })
 }
 const clearButton='<button class="link" id="clear">Очистить демоданные</button>'
@@ -285,7 +289,6 @@ function confirmClear(){
   login()
  }
 }
-const statuses=['Новый','Принят','Готовится','Готов','В пути','Выполнен','Отменён']
 const positionWord=new Intl.PluralRules('ru')
 function itemKey(item){
  const i=menu.findIndex(c=>c.name===item.category)
@@ -348,6 +351,7 @@ function orderDetails(o){
  <dl><dt>Имя</dt><dd>${safe(o.name||'Не сохранено')}</dd>
  ${delivery?'<dt>Адрес</dt><dd>'+safe(o.address||'Не сохранён')+'</dd>':''}
  <dt>Комментарий</dt><dd>${safe(o.note===undefined?'Не сохранён':o.note||'Без комментария')}</dd>
+ ${o.reason?'<dt>Причина отмены</dt><dd>'+safe(o.reason)+'</dd>':''}
  <dt>Оплата</dt><dd>${safe(o.payment)} · ${o.paid?'Оплачено (тест)':'Не оплачено'}</dd>
  <dt>Доставка</dt><dd>${money(Number(o.deliveryFee??0))}</dd>
  <dt>Итого</dt><dd><strong>${money(Number(o.sum))}</strong></dd></dl></div>`
@@ -365,7 +369,6 @@ function orderCard(o,i,opened){
 }
 function renderAccount(){
  if(!menu.length||currentPath()==='checkout/')return
- if($('#staff'))return renderStaff()
  const account=$('#account')
  if(!account)return
  const phone=session()
@@ -387,19 +390,5 @@ function renderAccount(){
  }
  $('#clear').onclick=confirmClear
  account.querySelectorAll('[data-repeat]').forEach(btn=>btn.onclick=()=>repeatOrder(mine[btn.dataset.repeat],btn))
-}
-function renderStaff(){
- const list=orders()
- $('#staff').innerHTML=list.map((o,i)=>`<article class="past">
- <b>№ ${safe(o.id)} · ${safe(o.mode)}</b>
- <p>${o.items.map(item=>safe(item.name)+' × '+Number(item.qty)).join(', ')}</p>
- <label>Статус <select data-status="${i}">${statuses.filter(s=>s!=='В пути'||o.mode==='Доставка').map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></label></article>`).join('')||'<p>Пока нет тестовых заказов.</p>'
- $('#staff').onchange=e=>{
-  const history=orders()
-  const order=history.find(o=>o.id===list[e.target.dataset.status].id)
-  if(!order)return renderStaff()
-  order.status=e.target.value
-  localStorage.setItem(ORDERS,JSON.stringify(history))
- }
 }
 $('#profile').onclick=()=>location.assign(new URL('profile/',root))

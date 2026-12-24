@@ -1,5 +1,30 @@
-<section class="account">
- <h1>Заказы кафе</h1>
- <p class="notice">Деморежим · Изменения статусов видны только в этом браузере. Заказы в кафе не отправляются.</p>
- <div id="staff"></div>
-</section>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заказы кафе · MUKA Pizza</title><link rel="icon" href="public/0.jpg">
+<link rel="stylesheet" href="public/staff.css?v=1"><script defer src="public/staff.js?v=1"></script>
+</head><body>
+<header><img class="logo" src="public/0.jpg" alt="MUKA Pizza"><b>Панель персонала</b><a href="./">На сайт ↗</a></header>
+<div id="staff">
+<aside>
+<nav aria-label="Разделы"></nav>
+<div class="tools">
+<button id="sound" aria-pressed="false">Включить звук</button>
+<details><summary>Деморежим</summary>
+<p>Только вымышленные данные. Заказы видны в этом браузере.</p>
+<button id="samples"></button><button id="reset">Сбросить демоданные</button></details>
+</div></aside>
+<main>
+<div class="heading"><h1>Заказы кафе</h1>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input id="query" type="text" autocomplete="off" placeholder="№, имя, адрес или телефон" aria-label="Поиск по номеру заказа, имени, адресу или телефону">
+<button id="clear" hidden aria-label="Очистить поиск">×</button></label></div>
+<div id="filters" aria-label="Фильтры заказов"></div>
+<div id="results"></div>
+</main></div>
+<div id="toast" role="status" hidden></div>
+<dialog aria-labelledby="question"><form><h2 id="question"></h2><p id="explain"></p>
+<label>Причина отмены<textarea required maxlength="200" rows="3" placeholder="Например, по просьбе клиента"></textarea></label>
+<div class="buttons"><button type="button" id="back">Назад</button><button class="primary" id="confirm"></button></div>
+</form></dialog>
+</body></html>

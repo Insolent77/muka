@@ -6,6 +6,7 @@
     "test:routes": "node tests/routes.cjs",
     "test:cart": "node tests/cart-visibility.cjs",
     "test:profile": "node tests/profile.cjs",
+    "test:staff": "node tests/staff.cjs",
     "start": "node server.js",
     "test": "node tests/demo.cjs"
   },

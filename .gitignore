@@ -1,4 +1,6 @@
 *.sqlite*
+/*.dat
+/*.wav
 raw/
 vk.html
 photos.txt
