@@ -29,17 +29,15 @@ const box=$('#cart'), params=new URLSearchParams(location.search)
 const route=i=>'menu.html?category='+i
 const icons=[4.4,23.1,41,59,77.4,95.1]
 const split=k=>k.split('-').map(Number)
-const photos={'1-0':19,'2-3':27,'2-4':25,'2-5':6,'4-0':13,'4-1':14}
 function icon(i){
  return '<span class="icon" style="--x:'+icons[i]+'%"></span>'
 }
 function visual(k){
- const [i,j]=split(k)
- if(photos[k])return '<img class="actual" src="'+photos[k]+'.jpg" alt="">'
- if(i===1&&j<5||i===2||i===3&&(j<8||j>11)||i===4)return icon(i)
- const pizza=i===0&&j<16
- const n=pizza?j:[j===16?8:9,10,0,14,15,j===0?7:j===1?11:13,0,1,2,3,4,j>6?12:5,6][i]
- return '<span class="art '+(pizza?'pie':'')+'" style="background-position:'+n%4*100/3+'% '+Math.floor(n/4)*100/3+'%"></span>'
+ const {image,tile,columns=4}=dish(k)
+ if(tile===undefined)return `<img class="actual" src="${image}" alt="">`
+ const step=100/Math.max(1,columns-1)
+ const x=tile%columns*step, y=Math.floor(tile/columns)*step
+ return `<span class="art" style="background-image:url(${image});background-size:${columns*100}% ${columns*100}%;background-position:${x}% ${y}%"></span>`
 }
 function controls(k){
  const q=cart[k]
@@ -127,7 +125,7 @@ function detail(){
  const description=d.description||(i===0&&pizza[j])||({'1-0':'Открытая лодочка из теста с сыром и яйцом.','2-5':'Семь маленьких хинкали с хрустящей жареной корочкой.','2-4':'Хинкали в нежном сливочном соусе.'})[k]||''
  document.title=d.name+' · MUKA Pizza'
  const back=route(i)+(params.has('q')?'&q='+encodeURIComponent(params.get('q')):'')
- const caption=photos[k]?'Фото MUKA из ВКонтакте':i===0&&j<17?'Иллюстрация · подача может отличаться':'Иллюстрация категории «'+c.name+'»'
+ const caption=d.tile===undefined?'Фото MUKA из ВКонтакте':'Иллюстрация · подача может отличаться'
  const portion=d.name.match(/\d+ шт\.|\d+(?:,\d+)? л/)?.[0]
  $('#detail').innerHTML=`<a href="${back}">← ${params.has('q')?'К результатам поиска':c.name}</a>
  <div class="product"><div><div class="picture">${visual(k)}</div><small>${caption}</small></div>
