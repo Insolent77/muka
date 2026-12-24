@@ -32,9 +32,20 @@ const split=k=>k.split('-').map(Number)
 function icon(i){
  return '<span class="icon" style="--x:'+icons[i]+'%"></span>'
 }
+// The drawings on bread.jpg are unevenly spaced. Use their actual bounds.
+const breadBounds=[
+ [0,20,309,304],[310,20,316,304],[626,20,304,304],[930,20,324,304],
+ [0,330,319,308],[319,330,259,308],[578,330,340,308],[918,330,336,308],
+ [0,644,307,284],[307,644,306,284],[613,644,311,284],[924,644,330,284],
+ [0,935,310,319],[310,935,315,319],[625,935,305,319],[930,935,324,319]
+]
 function visual(k){
  const {image,tile,columns=4}=dish(k)
  if(tile===undefined)return `<img class="actual" src="public/${image}" alt="">`
+ if(image==='bread.jpg'){
+  const [x,y,w,h]=breadBounds[tile]
+  return `<svg class="art" viewBox="0 0 ${w} ${h}" aria-hidden="true"><svg width="${w}" height="${h}" overflow="hidden"><image href="public/bread.jpg" x="-${x}" y="-${y}" width="1254" height="1254"/></svg></svg>`
+ }
  const step=100/Math.max(1,columns-1)
  const x=tile%columns*step, y=Math.floor(tile/columns)*step
  return `<span class="art" style="background-image:url(public/${image});background-size:${columns*100}% ${columns*100}%;background-position:${x}% ${y}%"></span>`
@@ -235,7 +246,7 @@ function checkout(){
  })
 }
 async function init(){
- menu=await (await fetch('public/menu.json')).json()
+ menu=await (await fetch('public/menu.json',{cache:'no-cache'})).json()
  $('nav a[href="'+(location.pathname.split('/').pop()||'./')+'"]')?.setAttribute('aria-current','page')
  if($('#categories'))$('#categories').innerHTML=menu.slice(0,6).map((c,i)=>`<a href="${route(i)}" style="--i:${i}">${icon(i)}${c.name}</a>`).join('')
  if($('#search')){
