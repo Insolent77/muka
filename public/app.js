@@ -34,10 +34,10 @@ function icon(i){
 }
 function visual(k){
  const {image,tile,columns=4}=dish(k)
- if(tile===undefined)return `<img class="actual" src="${image}" alt="">`
+ if(tile===undefined)return `<img class="actual" src="public/${image}" alt="">`
  const step=100/Math.max(1,columns-1)
  const x=tile%columns*step, y=Math.floor(tile/columns)*step
- return `<span class="art" style="background-image:url(${image});background-size:${columns*100}% ${columns*100}%;background-position:${x}% ${y}%"></span>`
+ return `<span class="art" style="background-image:url(public/${image});background-size:${columns*100}% ${columns*100}%;background-position:${x}% ${y}%"></span>`
 }
 function controls(k){
  const q=cart[k]
@@ -72,7 +72,7 @@ function render(){
 }
 function gallery(c){
  if(!c.photos.length)return ''
- return '<h2>Из кухни MUKA</h2><p>Фото раздела «'+c.name+'» из ВКонтакте</p><div class="photos">'+c.photos.map(n=>'<img loading="lazy" src="'+n+'.jpg" alt="'+c.name+'" data-photo="'+n+'" tabindex="0">').join('')+'</div>'
+ return '<h2>Из кухни MUKA</h2><p>Фото раздела «'+c.name+'» из ВКонтакте</p><div class="photos">'+c.photos.map(n=>'<img loading="lazy" src="public/'+n+'.jpg" alt="'+c.name+'" data-photo="'+n+'" tabindex="0">').join('')+'</div>'
 }
 function openGallery(thumbnail){
  const slides=[...thumbnail.closest('.photos').querySelectorAll('[data-photo]')]
@@ -235,8 +235,8 @@ function checkout(){
  })
 }
 async function init(){
- menu=await (await fetch('menu.json')).json()
- $('nav a[href="'+(location.pathname.split('/').pop()||'index.html')+'"]')?.setAttribute('aria-current','page')
+ menu=await (await fetch('public/menu.json')).json()
+ $('nav a[href="'+(location.pathname.split('/').pop()||'./')+'"]')?.setAttribute('aria-current','page')
  if($('#categories'))$('#categories').innerHTML=menu.slice(0,6).map((c,i)=>`<a href="${route(i)}" style="--i:${i}">${icon(i)}${c.name}</a>`).join('')
  if($('#search')){
  active=menu[+params.get('category')]?+params.get('category'):0

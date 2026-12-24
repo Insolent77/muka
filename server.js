@@ -19,9 +19,13 @@ http.createServer(async(req,res)=>{
  try{
  const path=req.url.split('?')[0]
  if(!path.startsWith('/api/')){
- const file='public'+(path==='/'?'/index.html':path)
+ if(['/public','/public/','/public/index.html','/index.html'].includes(path)){
+  res.writeHead(308,{Location:'/'+new URL(req.url,'http://localhost').search})
+  return res.end()
+ }
+ const file=path==='/'?'index.html':path.slice(1)
  const type=types[file.split('.').pop()]
- if(!/^public\/[\w-]+\.\w+$/.test(file)||!type||!fs.existsSync(file))return send({},404)
+ if(!/^(?:public\/[\w-]+\.\w+|(?:index|about|delivery|menu|dish)\.html)$/.test(file)||!type||!fs.existsSync(file))return send({},404)
  res.writeHead(200,{'Content-Type':type});return fs.createReadStream(file).pipe(res)
  }
  const id=req.headers.cookie?.match(/(?:^|; )sid=([a-f0-9]+)/)?.[1]||''
