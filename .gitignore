@@ -1,0 +1,15 @@
+*.sqlite*
+raw/
+vk.html
+photos.txt
+extra.txt
+node_modules/
+*.png
+!public/*.png
+*.pdf
+sheet.cjs
+extract.cjs
+
+mobile.html
+reviews.html
+smoke.cjs

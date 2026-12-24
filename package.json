@@ -1,0 +1,1 @@
+{"name":"muka","private":true,"scripts":{"start":"node server.js","orders":"node server.js orders"},"engines":{"node":">=24"}}
