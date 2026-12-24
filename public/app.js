@@ -81,31 +81,33 @@ function controls(k){
  const q=cart[k]
  return q?`<div class="step"><button aria-label="Убрать" data-dec="${k}">−</button>${q}<button aria-label="Добавить" data-inc="${k}" ${q>=99?'disabled':''}>+</button></div>`:`<button class="add" aria-label="Добавить ${dish(k).name}" data-inc="${k}">+</button>`
 }
-function save(){
- localStorage.setItem('muka.demo.cart',JSON.stringify(cart))
+function refreshCart(){
  const sum=total()
+ $('#cart h2').textContent=sum?'Корзина — '+money(sum):'Корзина'
  upper.querySelector('span').textContent=sum?money(sum):'Корзина'
  floating.textContent='Корзина · '+money(sum)
  upper.setAttribute('aria-expanded',!box.hidden)
  syncFloating()
  document.querySelectorAll('[data-qty]').forEach(el=>el.innerHTML=controls(el.dataset.qty))
 }
-const norm=v=>v.trim().toLowerCase().replaceAll('ё','е')
+const norm=v=>v.toLowerCase().replaceAll('ё','е').replace(/[\s\u00ad\u200b‐‑‒–—−-]+/g,' ').trim()
 function render(){
  if(!$('#menu'))return
- const query=norm($('#search').value)
+ const query=$('#search').value.trim()
+ const words=norm(query).split(' ')
  const search=query?'?q='+encodeURIComponent(query):''
  $('#tabs').innerHTML=menu.map((c,i)=>`<a href="${route(i)}" class="${!query&&active===i?'selected':''}">${i<6?icon(i):visual(i+'-0')}${c.name}</a>`).join('')
  $('#results').innerHTML=menu.map((c,i)=>{
  if(!query&&i!==active)return ''
  const cards=c.items.map((d,j)=>{
- if(!norm(c.name+' '+d.name).includes(query))return ''
+ const name=norm(c.name+' '+d.name)
+ if(!words.every(word=>name.includes(word))&&!name.replaceAll(' ','').includes(words.join('')))return ''
  const k=i+'-'+j
  return `<div class="card"><a href="${dishRoute(k)+search}"><div class="picture">${visual(k)}</div>${d.name}</a><div class="buy"><strong>${money(d.price)}</strong><div data-qty="${k}">${controls(k)}</div></div></div>`
  }).filter(Boolean)
  if(!cards.length)return ''
  return `<h2>${c.name}<small>${cards.length}</small></h2><div class="grid">${cards.join('')}</div>`+(query?'':gallery(c))
- }).join('')||'<p>Ничего не нашли. Попробуйте другое название.</p><a class="soft" href="menu/">Сбросить поиск</a>'
+ }).join('')||`<p>Ничего не нашли. Попробуйте другое название.</p><a class="soft" href="${categorySlug?route(active):'menu/'}">Сбросить поиск</a>`
 }
 function gallery(c){
  if(!c.photos.length)return ''
@@ -175,14 +177,14 @@ function detail(){
 }
 function closeCart(){
  box.hidden=true
- save()
+ refreshCart()
 }
 function basket(){
  if(dialog.open)dialog.close()
  box.hidden=false
  $('#lines').innerHTML=Object.entries(cart).map(([k,q])=>`<div class="line"><a href="${dishRoute(k)}"><div class="picture">${visual(k)}</div><span><small>${menu[split(k)[0]].name}</small>${dish(k).name}</span></a><strong>${money(dish(k).price*q)}</strong>${controls(k)}</div>`).join('')
  cartActions()
- save()
+ refreshCart()
 }
 $('#dismiss').onclick=closeCart
 upper.onclick=floating.onclick=()=>box.hidden?basket():closeCart()
@@ -197,10 +199,17 @@ document.addEventListener('click',e=>{
  const {inc,dec,photo}=t.dataset
  if(photo)return openGallery(t)
  const k=inc||dec
- cart[k]=Math.min(99,(cart[k]||0)+(inc?1:-1))
- if(!cart[k])delete cart[k]
- if(!box.hidden)basket()
- else save()
+ function changeQuantity(){
+  loadBasket()
+  const qty=Math.min(99,(cart[k]||0)+(inc?1:-1))
+  if(qty>0)cart[k]=qty
+  else delete cart[k]
+  storeBasket()
+  if(!box.hidden)basket()
+  else refreshCart()
+ }
+ if(navigator.locks)navigator.locks.request(CART,changeQuantity)
+ else changeQuantity()
 })
 let previous=0
 addEventListener('scroll',()=>{
@@ -213,7 +222,10 @@ async function init(){
  const navLink=section?section+'/':'./'
  $('nav a[href="'+navLink+'"]')?.setAttribute('aria-current',categorySlug?'location':'page')
  const topLink=$('footer a[href="#top"]')
- if(topLink)topLink.onclick=e=>{e.preventDefault();window.scrollTo(0,0)}
+ if(topLink)topLink.onclick=e=>{
+  e.preventDefault()
+  window.scrollTo({top:0,left:0,behavior:'instant'})
+ }
  if($('#search')){
  if(!$('#search').value)$('#search').value=params.get('q')||''
  $('#search').oninput=()=>{
@@ -236,7 +248,7 @@ async function init(){
  else if(tab)$('#tabs').scrollTop=Math.max(0,tab.offsetTop-$('#tabs').offsetTop-100)
  }
  if($('#detail'))detail()
- save()
+ refreshCart()
  restoreOverlay()
 }
 document.addEventListener("DOMContentLoaded",()=>init().catch(()=>show('Не удалось загрузить сайт. Обновите страницу.')))

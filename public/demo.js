@@ -28,7 +28,7 @@ function restoreOverlay(){
   return
  }
  box.hidden=true
- save()
+ refreshCart()
  if(path==='profile/')profile()
  else if(!total()){
   screen('Корзина пока пуста','<a class="red" href="menu/">Выбрать блюда</a>')
@@ -41,11 +41,14 @@ const orders=()=>JSON.parse(localStorage.getItem(ORDERS)||'[]')
 const validQty=q=>Number.isInteger(q)&&q>0&&q<=99
 const notice='<p class="notice"><b>Деморежим</b> · Используйте только вымышленные данные. Заказ не отправится в кафе, деньги не спишутся.</p>'
 
+function storeBasket(){
+ localStorage.setItem(CART,JSON.stringify(cart))
+}
 function loadBasket(){
  const saved=JSON.parse(localStorage.getItem(CART)||localStorage.getItem('basket')||'{}')
  cart=Object.fromEntries(Object.entries(saved).filter(([k,q])=>/^\d+-\d+$/.test(k)&&dish(k)&&validQty(q)))
  if(localStorage.getItem('basket')!==null){
-  localStorage.setItem(CART,JSON.stringify(cart))
+  storeBasket()
   localStorage.removeItem('basket')
  }
  $('#profile').classList.toggle('logged',!!session())
@@ -56,7 +59,7 @@ function syncDemo(){
  if(overlayPaths.includes(currentPath()))return restoreOverlay()
  if(dialog.open)dialog.close()
  if(!box.hidden)basket()
- else save()
+ else refreshCart()
 }
 addEventListener('pageshow',e=>{if(e.persisted)syncDemo()})
 addEventListener('storage',e=>{if(!e.key||[SESSION,ORDERS,CART].includes(e.key))syncDemo()})
@@ -65,7 +68,7 @@ function cartActions(warning=''){
  const empty=!total()
  $('#summary').innerHTML=`
  ${warning?'<p role="status" class="notice">'+safe(warning)+'</p>':''}
- ${empty?'<p>Корзина пока пуста. <a href="menu/">Выбрать блюда →</a></p>':'<div class="title">Итого <strong>'+money(total())+'</strong></div>'}
+ ${empty?'<p>Корзина пока пуста. <a href="menu/">Выбрать блюда →</a></p>':''}
  <button class="red" id="checkout" ${empty?'disabled':''}>Оформить заказ</button>
  <button class="outline" data-call>Позвонить в кафе</button>
  <small>Деморежим · без оплаты и звонков</small>`
@@ -244,7 +247,8 @@ function checkout(){
   const order={id,phone,date:new Date().toISOString(),items,sum,mode:fields.mode.value,payment:fields.payment.value,paid:true}
   localStorage.setItem(ORDERS,JSON.stringify([order,...history]))
   cart={}
-  save()
+  storeBasket()
+  refreshCart()
   screen('Заказ № '+id,`<div class="success">✓ Тестовая оплата прошла</div>
   <p>${order.mode} · ${order.payment} · <strong>${money(sum)}</strong></p>
   <p>Деньги не списаны. Кафе не получит этот заказ.</p>
@@ -262,7 +266,7 @@ function confirmClear(){
  $('#cancel').onclick=profile
  $('#confirm').onclick=()=>{
   cart={}
-  save()
+  refreshCart()
   for(const key of [SESSION,ORDERS,CART])localStorage.removeItem(key)
   $('#profile').classList.remove('logged')
   dialog.close()
@@ -284,9 +288,11 @@ function repeatOrder(order){
  }
  function restore(){
   cart=next
+  storeBasket()
   basket()
   cartActions(warning)
  }
+ loadBasket()
  if(!total())return restore()
  screen('Заменить корзину?',`<p>Текущие блюда заменятся позициями из заказа № ${order.id} по сегодняшним ценам.</p>
  <button class="red" id="replace">Заменить</button><button class="outline" id="cancel">Отмена</button>`)

@@ -124,7 +124,7 @@ async function scenario(browser,width){
  await click('#profile')
  await click('[data-repeat]')
  assert.match(await text('#summary'),/Сезонная/)
- assert.match((await text('#summary')).replace(/\s/g,''),/1460/)
+ assert.match((await text('#cart h2')).replace(/\s/g,''),/Корзина—1460₽/)
  await check('missing dish')
  await click('#dismiss')
  await click('#profile')
