@@ -242,8 +242,40 @@ dialog:has(.demo) [role=alert]:not(:empty){margin:0;padding:8px 20px;font-size:1
 .entry span{min-width:0}
 .entry strong,.receipt strong{white-space:nowrap}
 .entry small{font-size:13px;margin-top:3px}
-.past{padding:16px 0;border-top:1px solid var(--line)}
-.past .receipt{margin-top:10px}
+.account{width:min(100%,850px);margin:clamp(28px,5vw,76px) auto 110px;font-size:16px;overflow-wrap:anywhere}
+.account h1{font-size:clamp(35px,8vw,72px);line-height:1.08}
+.account h2{position:static;background:none;font-size:clamp(30px,5vw,44px);margin:32px 0 20px;padding:0}
+.identity{margin-top:10px;font-size:clamp(16px,4vw,21px)}
+.account .notice{margin:10px 0 20px}
+.auth,.past{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(14px,3vw,26px);box-shadow:0 6px 24px #59372b08}
+.auth{max-width:480px;margin:26px 0}
+.auth h2{margin-top:0;font-size:32px}
+.auth [role=alert]{color:#a9362e}
+.past{margin-bottom:14px;padding-block:14px}
+.past summary{display:grid;grid-template-columns:1.15fr 1fr 1fr auto 16px;gap:12px;align-items:center;cursor:pointer;min-height:60px;list-style:none}
+.past summary::-webkit-details-marker{display:none}
+.past summary:after{content:'';border:solid var(--red);border-width:0 2px 2px 0;width:9px;height:9px;transform:rotate(45deg);transition:transform .2s}
+.past [open] summary:after{transform:rotate(225deg)}
+.past summary b,.past summary strong{font-size:18px}
+.past summary small{display:block;color:#765c53;font-size:14px}
+.state{background:#f9eee2;color:#85472b;font-weight:600;justify-self:start;border-radius:20px;padding:5px 12px;font-size:14px}
+.past .outline{width:auto;padding-inline:20px}
+.past .entry .picture{width:clamp(48px,10vw,76px);flex:none;aspect-ratio:1}
+.past .entry .art{width:100%}
+.past .entry span{flex:1}
+.past dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
+.past dd{margin:0;text-align:right}
+.past dt{color:#765c53}
+.past select{font:inherit;color:inherit;padding:10px;border:1px solid var(--line);border-radius:12px;background:white}
+@media(max-width:650px){
+ .past summary{grid-template-columns:1fr auto 14px;gap:10px 6px;font-size:14px}
+ .past summary:after{grid-column:3;grid-row:1/3}
+ .past summary strong,.state{justify-self:end}
+ .past summary small,.state{font-size:12px}
+ .past .outline{width:100%}
+ .past dl{font-size:14px}
+ .past .entry{gap:6px}
+}
 .past p{margin:5px 0}
 @media(max-width:550px){
  .demo .fields{grid-template-columns:1fr}

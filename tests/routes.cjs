@@ -3,6 +3,7 @@ const {chromium}=require('playwright')
 const menu=require('../public/menu.json')
 const base=process.env.MUKA_URL||'http://127.0.0.1:3000/'
 const paths=[['','#categories a'],['about/','#reviews'],['delivery/','#delivery'],['profile/','#sample'],['checkout/','dialog .demo'],['menu/','.card']]
+paths.push(['staff/','#staff'])
 for(const c of menu){
  const path='menu/'+c.slug+'/'
  paths.push([path,'#results h2',c.name])
@@ -56,7 +57,7 @@ async function transitions(p){
  await at('profile/','#sample')
  await p.reload()
  await at('profile/','#sample')
- await p.click('#close')
+ await p.click('nav a[href="./"]')
  await at('','#categories a')
  await p.goto(base+card)
  await p.click('.add')

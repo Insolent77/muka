@@ -2,7 +2,7 @@
 const SESSION='muka.demo.phone', ORDERS='muka.demo.orders', CART='muka.demo.cart'
 const sample='+70000000001'
 // The same dialog can be opened from any page or from its own static URL.
-const overlayPaths=['profile/','checkout/']
+const overlayPaths=['checkout/']
 // After a full reload the underlying page is the home template.
 if(overlayPaths.includes(currentPath()))history.replaceState(null,'',location.href)
 function openOverlay(path){
@@ -25,12 +25,12 @@ function restoreOverlay(){
  const path=currentPath()
  if(!overlayPaths.includes(path)){
   if(dialog.open)dialog.close()
+  renderAccount()
   return
  }
  box.hidden=true
  refreshCart()
- if(path==='profile/')profile()
- else if(!total()){
+ if(!total()){
   screen('Корзина пока пуста','<a class="red" href="menu/">Выбрать блюда</a>')
  }else if(session())checkout()
  else choosePath()
@@ -39,7 +39,7 @@ addEventListener('popstate',restoreOverlay)
 const session=()=>localStorage.getItem(SESSION)
 const orders=()=>JSON.parse(localStorage.getItem(ORDERS)||'[]')
 const validQty=q=>Number.isInteger(q)&&q>0&&q<=99
-const notice='<p class="notice"><b>Деморежим</b> · Используйте только вымышленные данные. Заказ не отправится в кафе, деньги не спишутся.</p>'
+const notice='<p class="notice"><b>Деморежим</b> · Только вымышленные данные. Адрес и комментарий останутся в этом браузере. Заказ не отправится в кафе, деньги не спишутся.</p>'
 
 function storeBasket(){
  localStorage.setItem(CART,JSON.stringify(cart))
@@ -60,9 +60,13 @@ function syncDemo(){
  if(dialog.open)dialog.close()
  if(!box.hidden)basket()
  else refreshCart()
+ renderAccount()
 }
 addEventListener('pageshow',e=>{if(e.persisted)syncDemo()})
-addEventListener('storage',e=>{if(!e.key||[SESSION,ORDERS,CART].includes(e.key))syncDemo()})
+addEventListener('storage',e=>{
+ if(e.key===ORDERS)return renderAccount()
+ if(!e.key||[SESSION,CART].includes(e.key))syncDemo()
+})
 
 function cartActions(warning=''){
  const empty=!total()
@@ -91,6 +95,7 @@ document.addEventListener('click',e=>{
  $('#done').onclick=()=>fromCart?basket():dialog.close()
 })
 function screen(title,content){
+ if($('#account .auth')&&currentPath()==='checkout/')$('#account').replaceChildren()
  show(`<div class="demo"><h2>${title}</h2>${content}</div>`)
  panel.scrollTop=0
  $('#modal-title').tabIndex=-1
@@ -140,8 +145,8 @@ function bindPhone(field){
   if(value)field.value=formatted(value)
  }
 }
-function handleForm(fn){
- const form=$('.demo form')
+function handleForm(fn,container=panel){
+ const form=container.querySelector('form')
  form.onsubmit=e=>{
   e.preventDefault()
   const tel=form.elements.phone
@@ -153,14 +158,18 @@ function handleForm(fn){
   }
   try{fn(form.elements,phone)}
   catch(err){
-   $('[role=alert]').textContent='Не удалось сохранить данные. Проверьте доступ к хранилищу браузера.'
+   (container.querySelector('[role=alert]')||$('dialog [role=alert]')).textContent='Не удалось сохранить данные. Проверьте доступ к хранилищу браузера.'
    console.error(err)
   }
  }
  if(form.elements.phone)bindPhone(form.elements.phone)
 }
 function login(fromCart=false){
- screen('Вход по телефону',`<p class="notice"><b>Деморежим</b> · Введите вымышленный номер. Настоящая SMS не отправляется.</p>
+ const target=fromCart?panel:$('#account')
+ const present=fromCart?screen:(title,html)=>{
+  target.innerHTML=`<div class="auth demo"><h2>${title}</h2>${html}<p role="alert"></p></div>`
+ }
+ present('Вход по телефону',`<p class="notice"><b>Деморежим</b> · Введите вымышленный номер. Настоящая SMS не отправляется.</p>
  <form autocomplete="off">${phoneField()}
  <button type="button" class="link" id="sample">Вставить +7 (000) 000-00-01</button>
  <button class="red" type="submit">Получить тестовый код</button></form>
@@ -169,7 +178,7 @@ function login(fromCart=false){
  if(fromCart)$('#back').onclick=choosePath
  else $('#clear').onclick=confirmClear
  handleForm((fields,phone)=>{
-  screen('Код для входа',`<p>${formatted(phone)}</p>
+  present('Код для входа',`<p>${formatted(phone)}</p>
   <div class="notice">Демонстрационный код <b class="pin">1234</b><br>SMS не отправлялась.</div>
   <form autocomplete="off"><label>Код из четырёх цифр<input name="code" inputmode="numeric" maxlength="4" required placeholder="••••"></label>
   <button class="red" type="submit">Войти</button></form>
@@ -185,9 +194,9 @@ function login(fromCart=false){
    localStorage.setItem(SESSION,phone)
    $('#profile').classList.add('logged')
    if(fromCart&&total())checkout()
-   else profile()
-  })
- })
+   else renderAccount()
+  },target)
+ },target)
 }
 function fillPhone(input){
  input.value=formatted(sample)
@@ -195,7 +204,7 @@ function fillPhone(input){
 }
 function itemsNow(){
  return Object.entries(cart).map(([k,qty])=>({
-  category:menu[split(k)[0]].name,name:dish(k).name,price:dish(k).price,qty
+  category:menu[split(k)[0]].name,name:dish(k).name,slug:dish(k).slug,price:dish(k).price,qty
  }))
 }
 function receipt(items,sum){
@@ -244,7 +253,9 @@ function checkout(){
   }
   const history=orders()
   const id=(history[0]?.id||1000)+1
-  const order={id,phone,date:new Date().toISOString(),items,sum,mode:fields.mode.value,payment:fields.payment.value,paid:true}
+  const mode=fields.mode.value
+  const order={id,phone,date:new Date().toISOString(),items,sum,mode,payment:fields.payment.value,paid:true,
+   status:'Новый',deliveryFee:0,address:mode==='Доставка'?fields.address.value.trim():'',note:fields.note.value.trim()}
   localStorage.setItem(ORDERS,JSON.stringify([order,...history]))
   cart={}
   storeBasket()
@@ -255,7 +266,7 @@ function checkout(){
   ${user?'':'<small>Войдите с тем же тестовым номером, чтобы увидеть заказ в истории.</small>'}
   <button class="red" id="history">${user?'Мои заказы':'Войти в профиль'}</button>
   <button class="outline" id="done">Готово</button>`)
-  $('#history').onclick=profile
+  $('#history').onclick=()=>location.replace(new URL('profile/',root))
   $('#done').onclick=()=>dialog.close()
  })
 }
@@ -263,60 +274,107 @@ const clearButton='<button class="link" id="clear">Очистить демода
 function confirmClear(){
  screen('Очистить демоданные?',`<p>Удалятся корзина, текущий вход и заказы всех тестовых номеров MUKA в этом браузере.</p>
  <button class="red" id="confirm">Удалить демоданные</button><button class="outline" id="cancel">Отмена</button>`)
- $('#cancel').onclick=profile
+ $('#cancel').onclick=()=>dialog.close()
  $('#confirm').onclick=()=>{
   cart={}
   refreshCart()
   for(const key of [SESSION,ORDERS,CART])localStorage.removeItem(key)
   $('#profile').classList.remove('logged')
   dialog.close()
+  login()
  }
+}
+const statuses=['Новый','Принят','Готовится','Готов','В пути','Выполнен','Отменён']
+const positionWord=new Intl.PluralRules('ru')
+function itemKey(item){
+ const i=menu.findIndex(c=>c.name===item.category)
+ const j=menu[i]?.items.findIndex(d=>item.slug?d.slug===item.slug:d.name===item.name)
+ return j>=0?i+'-'+j:null
 }
 function repeatOrder(order){
- const next={},missing=[]
- for(const item of order.items){
-  const i=menu.findIndex(c=>c.name===item.category)
-  const j=menu[i]?.items.findIndex(d=>d.name===item.name)
-  if(i<0||j<0||!validQty(item.qty)){missing.push(item.name);continue}
-  next[i+'-'+j]=item.qty
- }
- const warning=missing.length?'Больше нет в меню: '+missing.join(', '):''
- if(!Object.keys(next).length){
-  $('[role=alert]').textContent=warning
-  $('[role=alert]').scrollIntoView({block:'nearest'})
-  return
- }
- function restore(){
-  cart=next
+ function add(){
+  loadBasket()
+  const missing=[],warnings=[]
+  for(const item of order.items){
+   const key=itemKey(item)
+   if(!key||!validQty(item.qty)){missing.push(item.name);continue}
+   const price=dish(key).price
+   if(price!==item.price)warnings.push(`${item.name}: цена изменилась с ${money(item.price)} до ${money(price)}.`)
+   const count=(cart[key]||0)+item.qty
+   if(count>99)warnings.push(item.name+': в корзине максимум 99 шт.')
+   cart[key]=Math.min(99,count)
+  }
+  if(missing.length)warnings.push('Больше нет в меню: '+missing.join(', ')+'.')
   storeBasket()
   basket()
-  cartActions(warning)
+  cartActions(warnings.join(' '))
  }
- loadBasket()
- if(!total())return restore()
- screen('Заменить корзину?',`<p>Текущие блюда заменятся позициями из заказа № ${order.id} по сегодняшним ценам.</p>
- <button class="red" id="replace">Заменить</button><button class="outline" id="cancel">Отмена</button>`)
- $('#replace').onclick=restore
- $('#cancel').onclick=profile
+ if(navigator.locks)navigator.locks.request(CART,add)
+ else add()
 }
-function profile(){
- openOverlay('profile/')
+function orderDetails(o){
+ const delivery=o.mode==='Доставка'
+ const entries=o.items.map(item=>{
+  const k=itemKey(item)
+  return `<div class="entry"><div class="picture">${k?visual(k):'—'}</div>
+   <span>${safe(item.name)}<small>${Number(item.qty)} × ${money(Number(item.price))}</small></span>
+   <strong>${money(item.qty*item.price)}</strong></div>`
+ }).join('')
+ return `<div class="order-body">${entries}
+ <dl>${delivery?'<dt>Адрес</dt><dd>'+safe(o.address||'Не сохранён')+'</dd>':''}
+ <dt>Комментарий</dt><dd>${safe(o.note===undefined?'Не сохранён':o.note||'Без комментария')}</dd>
+ <dt>Оплата</dt><dd>${safe(o.payment)} · ${o.paid?'Оплачено (тест)':'Не оплачено'}</dd>
+ <dt>Доставка</dt><dd>${money(Number(o.deliveryFee??0))}</dd>
+ <dt>Итого</dt><dd><strong>${money(Number(o.sum))}</strong></dd></dl></div>`
+}
+function orderCard(o,i,opened){
+ const count=o.items.length
+ const word=({one:'позиция',few:'позиции'})[positionWord.select(count)]||'позиций'
+ return `<article class="past"><details ${opened?'open':''} data-order="${safe(o.id)}">
+ <summary><span><b>№ ${safe(o.id)}</b><small>${new Date(o.date).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})}</small></span>
+ <span class="state">${safe(o.status||'Новый')}</span>
+ <span>${safe(o.mode)}<small>${count} ${word}</small></span>
+ <strong>${money(Number(o.sum))}</strong></summary>
+ ${orderDetails(o)}</details>
+ <button class="outline" data-repeat="${i}">Повторить заказ</button></article>`
+}
+function renderAccount(){
+ if(!menu.length||currentPath()==='checkout/')return
+ if($('#staff'))return renderStaff()
+ const account=$('#account')
+ if(!account)return
  const phone=session()
- if(!phone)return login()
- const mine=orders().filter(o=>o.phone===phone)
- screen('Мой профиль',`<div class="title"><strong>${safe(formatted(phone))}</strong><button class="link" id="logout">Выйти</button></div>
- <p class="notice">Деморежим · история доступна только в этом браузере.</p>
- <h3>Мои заказы</h3>${mine.map((o,i)=>`<section class="past">
- <div class="title"><strong>№ ${safe(o.id)}</strong><small>${new Date(o.date).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})}</small></div>
- <p>${safe(o.mode)} · ${safe(o.payment)}</p><span class="success">${o.paid?'Оплачено · тест':'Не оплачено'}</span>
- ${receipt(o.items,o.sum)}<button class="outline" data-repeat="${i}">Повторить заказ</button></section>`).join('')||'<p>Заказов пока нет.</p><a class="red" href="menu/">Открыть меню</a>'}
- ${clearButton}`)
+ if(!phone){
+  if(!account.querySelector('.auth'))login()
+  return
+ }
+ const expanded=new Set([...account.querySelectorAll('details[open]')].map(d=>d.dataset.order))
+ const mine=orders().filter(o=>normalizePhone(o.phone)===phone).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)||b.id-a.id)
+ account.innerHTML=`<div class="title identity"><strong>${safe(formatted(phone))}</strong><button class="link" id="logout">Выйти</button></div>
+ <p class="notice">Деморежим · Номер подтверждён тестовым кодом. Заказы видны только в этом браузере.</p>
+ <h2>Мои заказы</h2>
+ ${mine.map((o,i)=>orderCard(o,i,expanded.has(String(o.id)))).join('')||'<p>Заказов пока нет.</p><a class="red" href="menu/">Открыть меню</a>'}
+ <div>${clearButton}</div>`
  $('#logout').onclick=()=>{
   localStorage.removeItem(SESSION)
   $('#profile').classList.remove('logged')
-  dialog.close()
+  renderAccount()
  }
  $('#clear').onclick=confirmClear
- panel.querySelectorAll('[data-repeat]').forEach(btn=>btn.onclick=()=>repeatOrder(mine[btn.dataset.repeat]))
+ account.querySelectorAll('[data-repeat]').forEach(btn=>btn.onclick=()=>repeatOrder(mine[btn.dataset.repeat]))
 }
-$('#profile').onclick=profile
+function renderStaff(){
+ const list=orders()
+ $('#staff').innerHTML=list.map((o,i)=>`<article class="past">
+ <b>№ ${safe(o.id)} · ${safe(o.mode)}</b>
+ <p>${o.items.map(item=>safe(item.name)+' × '+Number(item.qty)).join(', ')}</p>
+ <label>Статус <select data-status="${i}">${statuses.filter(s=>s!=='В пути'||o.mode==='Доставка').map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></label></article>`).join('')||'<p>Пока нет тестовых заказов.</p>'
+ $('#staff').onchange=e=>{
+  const history=orders()
+  const order=history.find(o=>o.id===list[e.target.dataset.status].id)
+  if(!order)return renderStaff()
+  order.status=e.target.value
+  localStorage.setItem(ORDERS,JSON.stringify(history))
+ }
+}
+$('#profile').onclick=()=>location.assign(new URL('profile/',root))

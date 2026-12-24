@@ -12,7 +12,11 @@ for(const c of menu){
 async function check(p,path){
  await p.goto(base+path,{waitUntil:'domcontentloaded'})
  await p.waitForFunction(()=>document.querySelector('#basket span').textContent.includes('730'))
- if(['profile/','checkout/'].includes(path)){
+ if(path==='profile/'){
+  await p.waitForSelector('#sample')
+  assert(await p.isHidden('dialog'))
+ }
+ if(path==='checkout/'){
   await p.waitForSelector('dialog[open]')
   assert(await p.locator('#floating').isHidden())
   await p.click('#close')

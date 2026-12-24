@@ -1,7 +1,7 @@
 const fs=require('node:fs')
 const menu=require('./public/menu.json')
 const home=fs.readFileSync('index.html','utf8')
-const templates=Object.fromEntries(['menu','dish','delivery','about'].map(name=>[
+const templates=Object.fromEntries(['menu','dish','delivery','about','profile','staff'].map(name=>[
  name,fs.readFileSync('templates/'+name+'.html','utf8')
 ]))
 const pages=new Map()
@@ -32,7 +32,8 @@ for(const category of menu){
 }
 page('delivery/','delivery','Доставка')
 page('about/','about','О кафе')
-page('profile/','index','Профиль')
+page('profile/','profile','Личный кабинет')
+page('staff/','staff','Панель сотрудника')
 page('checkout/','index','Оформление заказа')
 for(const [path,html] of pages){
  fs.mkdirSync(path,{recursive:true})
