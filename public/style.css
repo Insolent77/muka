@@ -1,15 +1,16 @@
 *{box-sizing:border-box}
-:root{--ink:#4a302b;--red:#ca4943;--line:#e6d9d2;--bg:#fdf9f5;scroll-behavior:smooth}
+:root{--ink:#4a302b;--red:#ca4943;--line:#e6d9d2;--bg:#fdf9f5;--header-height:clamp(110px,10vw,160px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,1.35vw,22px)/1.45 'Segoe UI',sans-serif}
-main{width:min(92%,1450px);margin:auto}
+/* Keep the same centering reference when the vertical scrollbar appears. */
+main{width:min(92vw,1450px);margin:auto;position:relative;left:calc((100vw - 100%)/2)}
 a,button{color:inherit;text-decoration:none;transition:color .2s,transform .25s,background .25s}
 button,input,textarea{font:inherit;color:inherit}
 button{border:none;background:none;cursor:pointer;padding:8px}
 a:hover,button:hover{color:var(--red)}
 button:active{transform:scale(.96)}
 header,nav,.red,.title,footer,.row,.step,#tabs{display:flex;align-items:center;gap:1em}
-header{height:clamp(110px,10vw,160px);position:relative;z-index:1;font-size:clamp(17px,1.65vw,27px)}
-.logo{display:block;width:clamp(108px,11vw,170px);mix-blend-mode:darken;margin-top:1vw}
+header{height:var(--header-height);font-size:clamp(17px,1.65vw,27px);position:sticky;top:0;background:var(--bg);z-index:5;transition:transform .32s ease;box-shadow:0 0 0 1px var(--bg)}
+.logo{display:block;width:clamp(108px,11vw,170px);aspect-ratio:1;mix-blend-mode:darken;margin-top:1vw}
 nav{margin:auto;gap:4vw}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:1.35em}
 .red{display:inline-flex;justify-content:center;gap:.55em;background:var(--red);color:white;padding:.57em 1.35em;border-radius:4em;line-height:1.45}
@@ -90,6 +91,7 @@ small{display:block;opacity:.8}
 @keyframes arrive{from{opacity:0;transform:scale(.95) rotate(4deg)}}
 @media(max-width:950px){nav{gap:2vw}header{gap:8px}.info img{max-height:none}}
 @media(max-width:730px){
+:root{scrollbar-width:thin}
 header{height:auto;flex-wrap:wrap;justify-content:space-between;font-size:16px}
 .logo{width:83px}
 #profile{margin-left:auto}
@@ -112,14 +114,11 @@ dialog{padding:24px 16px}
 footer{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-header{position:sticky;top:0;background:var(--bg);z-index:5;transition:transform .32s ease;box-shadow:0 0 0 1px var(--bg)}
 header.away:not(:focus-within){transform:translateY(-120%)}
 header.away:not(:has(:focus-visible)){transform:translateY(-120%)}
 header a[aria-current]{color:var(--red)}
 #categories a{text-align:center;padding:8px}
 #categories{padding-bottom:18px}
-body:not(.index) header{height:104px;font-size:clamp(16px,1.4vw,22px);border-bottom:1px solid var(--line)}
-body:not(.index) .logo{width:96px;margin:0}
 #menu,.info,#detail{margin:2.4em 0 4em}
 #menu h1,.product h1{font-size:clamp(42px,5.3vw,80px)}
 .find{position:relative;width:min(48%,400px)}
@@ -127,7 +126,7 @@ body:not(.index) .logo{width:96px;margin:0}
 #search{padding-left:3em;border-radius:40px}
 #search:focus{outline:2px solid var(--red)}
 .catalog{display:grid;grid-template-columns:clamp(200px,18vw,265px) 1fr;gap:3vw;align-items:start;margin-top:2em}
-#tabs{display:flex;flex-direction:column;align-items:stretch;gap:3px;position:sticky;top:114px;max-height:calc(100dvh - 130px);overflow:auto;scrollbar-width:thin}
+#tabs{display:flex;flex-direction:column;align-items:stretch;gap:3px;position:sticky;top:calc(var(--header-height) + 10px);max-height:calc(100dvh - var(--header-height) - 26px);overflow:auto;scrollbar-width:thin}
 #tabs button{border-radius:16px;display:flex;gap:12px;align-items:center;font-size:clamp(16px,1.22vw,19px);padding:5px 12px;white-space:nowrap;min-height:48px}
 #tabs button:hover,#tabs .selected{background:#f6e8df;color:#b83831}
 #tabs .selected{font-weight:600}
@@ -178,8 +177,6 @@ body:not(.index) .logo{width:96px;margin:0}
 #tabs .selected{background:#f3ded4}
 }
 @media(max-width:730px){
-body:not(.index) header{height:auto}
-body:not(.index) .logo{width:70px}
 #menu,.info,#detail{margin:24px 0 40px}
 .product{grid-template-columns:1fr;margin-top:1em}
 #cart{right:3vw;bottom:max(10px,env(safe-area-inset-bottom));padding:14px}

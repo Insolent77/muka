@@ -183,8 +183,10 @@ addEventListener('scroll',()=>{
  previous=y
 },{passive:true})
 async function init(){
+ const page=location.pathname.split('/').pop()||'./'
+ const section=page==='dish.html'?'menu.html':page
+ $('nav a[href="'+section+'"]')?.setAttribute('aria-current',page===section?'page':'location')
  menu=await (await fetch('public/menu.json',{cache:'no-cache'})).json()
- $('nav a[href="'+(location.pathname.split('/').pop()||'./')+'"]')?.setAttribute('aria-current','page')
  loadBasket()
  if($('#categories'))$('#categories').innerHTML=menu.slice(0,6).map((c,i)=>`<a href="${route(i)}" style="--i:${i}">${icon(i)}${c.name}</a>`).join('')
  if($('#search')){
