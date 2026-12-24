@@ -25,6 +25,10 @@ for(const category of menu){
  checkSlug(category.slug)
  const path='menu/'+category.slug+'/'
  page(path,'menu',category.name)
+ for(const group of category.groups||[]){
+  checkSlug(group.slug)
+  page(path+group.slug+'/','menu',group.name)
+ }
  for(const dish of category.items){
   checkSlug(dish.slug)
   page(path+dish.slug+'/','dish',dish.name)

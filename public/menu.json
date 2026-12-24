@@ -997,6 +997,7 @@
       },
       {
         "name": "Варенье из белой вишни",
+        "group": "varenye",
         "price": 120,
         "image": "sweets.jpg",
         "tile": 6,
@@ -1004,6 +1005,7 @@
       },
       {
         "name": "Варенье из орехов",
+        "group": "varenye",
         "price": 120,
         "image": "sweets.jpg",
         "tile": 7,
@@ -1011,12 +1013,31 @@
       },
       {
         "name": "Варенье из инжира",
+        "group": "varenye",
         "price": 120,
         "image": "sweets.jpg",
         "tile": 8,
         "slug": "varenye-inzhir"
       }
     ],
-    "slug": "deserty"
+    "slug": "deserty",
+    "groups": [{"name": "Варенье", "slug": "varenye"}]
+  },
+  {
+    "name": "Пиво",
+    "slug": "pivo",
+    "infoOnly": true,
+    "photos": [],
+    "items": [
+      {"name": "Арне", "price": 100, "slug": "arne"},
+      {"name": "Доктор Дизель (фруктовое)", "price": 120, "slug": "doktor-dizel-fruktovoe"},
+      {"name": "Амстел", "price": 100, "slug": "amstel"},
+      {"name": "Бочкарёв Белый Колос", "price": 100, "slug": "bochkarev-belyy-kolos"},
+      {"name": "Бочкарёв живой разлив", "price": 120, "slug": "bochkarev-zhivoy-razliv"},
+      {"name": "Бочкарёв Холод и Солод", "price": 100, "slug": "bochkarev-kholod-i-solod"},
+      {"name": "Бочкарёв Гриль и Хмель", "price": 100, "slug": "bochkarev-gril-i-khmel"},
+      {"name": "Крушовице чёрное / светлое", "price": 130, "slug": "krushovitse-chernoe-svetloe"},
+      {"name": "Крушовице безалкогольное", "price": 100, "slug": "krushovitse-bezalkogolnoe"}
+    ]
   }
 ]

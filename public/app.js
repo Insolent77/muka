@@ -54,10 +54,11 @@ dialog.addEventListener('close',syncFloating)
 addEventListener('pageshow',syncFloating)
 const route=i=>'menu/'+menu[i].slug+'/'
 const dishRoute=k=>route(split(k)[0])+dish(k).slug+'/'
-const icons=[4.4,23.1,41,59,77.4,95.1]
+const orderable=k=>!!dish(k)&&!menu[split(k)[0]].infoOnly
+const infoText='Только в кафе. Онлайн-заказ недоступен. Объём и точное наименование уточните у сотрудника.'
 const split=k=>k.split('-').map(Number)
-function icon(i){
- return '<span class="icon" style="--x:'+icons[i]+'%"></span>'
+function icon(i,group){
+ return `<img class="icon" src="public/cat-${group?.slug||menu[i].slug}.png" width="288" height="288" alt="">`
 }
 // The drawings on bread.jpg are unevenly spaced. Use their actual bounds.
 const breadBounds=[
@@ -78,6 +79,7 @@ function visual(k){
  return `<span class="art" style="background-image:url(public/${image});background-size:${columns*100}% ${columns*100}%;background-position:${x}% ${y}%"></span>`
 }
 function controls(k){
+ if(!orderable(k))return ''
  const q=cart[k]
  return q?`<div class="step"><button aria-label="Убрать" data-dec="${k}">−</button>${q}<button aria-label="Добавить" data-inc="${k}" ${q>=99?'disabled':''}>+</button></div>`:`<button class="add" aria-label="Добавить ${dish(k).name}" data-inc="${k}">+</button>`
 }
@@ -96,18 +98,29 @@ function render(){
  const query=$('#search').value.trim()
  const words=norm(query).split(' ')
  const search=query?'?q='+encodeURIComponent(query):''
- $('#tabs').innerHTML=menu.map((c,i)=>`<a href="${route(i)}" class="${!query&&active===i?'selected':''}">${i<6?icon(i):visual(i+'-0')}${c.name}</a>`).join('')
- $('#results').innerHTML=menu.map((c,i)=>{
- if(!query&&i!==active)return ''
+ const sections=menu.flatMap((c,i)=>[null,...(c.groups||[])].map(group=>({
+  c,i,group,name:group?.name||c.name,path:route(i)+(group?group.slug+'/':'')
+ })))
+ const selected=sections.find(s=>s.i===active&&s.group?.slug===(itemSlug||undefined))
+ $('#tabs').innerHTML=sections.map(s=>{
+  const current=!query&&s===selected
+  return `<a href="${s.path}" class="${s.group?'subgroup ':''}${current?'selected':''}" ${current?'aria-current="page"':''}>${icon(s.i,s.group)}${s.name}</a>`
+ }).join('')
+ $('#results').innerHTML=sections.map(({c,i,group,name})=>{
+ if(!query&&(i!==active||(selected?.group&&group!==selected.group)))return ''
  const cards=c.items.map((d,j)=>{
+ if(d.group!==group?.slug)return ''
  const name=norm(c.name+' '+d.name)
  if(!words.every(word=>name.includes(word))&&!name.replaceAll(' ','').includes(words.join('')))return ''
  const k=i+'-'+j
+ if(c.infoOnly)return `<a href="${dishRoute(k)+search}"><span>${d.name}</span><strong>${money(d.price)}</strong></a>`
  return `<div class="card"><a href="${dishRoute(k)+search}"><div class="picture">${visual(k)}</div>${d.name}</a><div class="buy"><strong>${money(d.price)}</strong><div data-qty="${k}">${controls(k)}</div></div></div>`
  }).filter(Boolean)
  if(!cards.length)return ''
- return `<h2>${c.name}<small>${cards.length}</small></h2><div class="grid">${cards.join('')}</div>`+(query?'':gallery(c))
- }).join('')||`<p>Ничего не нашли. Попробуйте другое название.</p><a class="soft" href="${categorySlug?route(active):'menu/'}">Сбросить поиск</a>`
+ const heading=`<h2>${name}<small>${cards.length}</small></h2>`
+ if(c.infoOnly)return heading+`<p>${infoText}</p><div class="price-list">${cards.join('')}</div>`
+ return heading+`<div class="grid">${cards.join('')}</div>`+(query||group?'':gallery(c))
+ }).join('')||`<p>Ничего не нашли. Попробуйте другое название.</p><a class="soft" href="${categorySlug?selected.path:'menu/'}">Сбросить поиск</a>`
 }
 function gallery(c){
  if(!c.photos.length)return ''
@@ -163,10 +176,16 @@ function detail(){
  const pizza=['Классическая пицца с томатами, сыром и базиликом.','Ветчина и грибы на неаполитанской основе.','Пицца с грибной начинкой.','Цыплёнок с ароматным соусом песто.','Пицца с пряной колбасой пепперони.','Сладкая груша и пикантная горгонзола.','Сочетание четырёх видов сыра.','Ветчина и вяленые томаты.','Креветки со сладким ананасом.','Пицца с беконом.','Мясная пицца.','Пицца с курицей.','Пицца по мотивам салата «Цезарь».','Пармская пицца.','Пицца с ананасом.','Два вкуса в одной пицце. Укажите пожелания в комментарии к заказу.','Пицца с морепродуктами.']
  const description=d.description||(i===0&&pizza[j])||({'1-0':'Открытая лодочка из теста с сыром и яйцом.','2-5':'Семь маленьких хинкали с хрустящей жареной корочкой.','2-4':'Хинкали в нежном сливочном соусе.'})[k]||''
  document.title=d.name+' · MUKA Pizza'
- const back=route(i)+(params.has('q')?'?q='+encodeURIComponent(params.get('q')):'')
+ const group=c.groups?.find(g=>g.slug===d.group)
+ const back=route(i)+(group?group.slug+'/':'')+(params.has('q')?'?q='+encodeURIComponent(params.get('q')):'')
+ if(c.infoOnly){
+  $('#detail').innerHTML=`<a href="${back}">← ${params.has('q')?'К результатам поиска':c.name}</a>
+  <div class="product info-only"><h1>${d.name}</h1><p><strong>${money(d.price)}</strong></p><p>${infoText}</p></div>`
+  return
+ }
  const caption=d.tile===undefined?'Фото MUKA из ВКонтакте':'Иллюстрация · подача может отличаться'
  const portion=d.name.match(/\d+ шт\.|\d+(?:,\d+)? л/)?.[0]
- $('#detail').innerHTML=`<a href="${back}">← ${params.has('q')?'К результатам поиска':c.name}</a>
+ $('#detail').innerHTML=`<a href="${back}">← ${params.has('q')?'К результатам поиска':group?.name||c.name}</a>
  <div class="product"><div><div class="picture">${visual(k)}</div><small>${caption}</small></div>
  <div><small>${c.name}</small><h1>${d.name}</h1><p>${description}</p>
  ${portion?'<p>Порция · '+portion+'</p>':''}
@@ -199,6 +218,7 @@ document.addEventListener('click',e=>{
  const {inc,dec,photo}=t.dataset
  if(photo)return openGallery(t)
  const k=inc||dec
+ if(!orderable(k))return
  function changeQuantity(){
   loadBasket()
   const qty=Math.min(99,(cart[k]||0)+(inc?1:-1))

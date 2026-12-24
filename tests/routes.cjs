@@ -7,6 +7,7 @@ paths.push(['staff/','#staff'])
 for(const c of menu){
  const path='menu/'+c.slug+'/'
  paths.push([path,'#results h2',c.name])
+ for(const group of c.groups||[])paths.push([path+group.slug+'/','#results h2',group.name])
  for(const d of c.items)paths.push([path+d.slug+'/','.product h1',d.name])
 }
 assert.equal(new Set(paths.map(r=>r[0])).size,paths.length)

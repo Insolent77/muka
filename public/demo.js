@@ -44,9 +44,12 @@ const notice='<p class="notice"><b>Деморежим</b> · Только вым
 function storeBasket(){
  localStorage.setItem(CART,JSON.stringify(cart))
 }
-function loadBasket(){
+function readBasket(){
  const saved=JSON.parse(localStorage.getItem(CART)||localStorage.getItem('basket')||'{}')
- cart=Object.fromEntries(Object.entries(saved).filter(([k,q])=>/^\d+-\d+$/.test(k)&&dish(k)&&validQty(q)))
+ return Object.fromEntries(Object.entries(saved).filter(([k,q])=>/^\d+-\d+$/.test(k)&&orderable(k)&&validQty(q)))
+}
+function loadBasket(){
+ cart=readBasket()
  if(localStorage.getItem('basket')!==null){
   storeBasket()
   localStorage.removeItem('basket')
@@ -248,7 +251,7 @@ function checkout(){
  }
  $('#back').onclick=basket
  function pay(fields,phone){
-  if(session()!==user||!total()||JSON.stringify(cart)!==localStorage.getItem(CART)){
+  if(session()!==user||!total()||JSON.stringify(cart)!==JSON.stringify(readBasket())){
    syncDemo()
    return
   }
@@ -293,7 +296,7 @@ const positionWord=new Intl.PluralRules('ru')
 function itemKey(item){
  const i=menu.findIndex(c=>c.name===item.category)
  const j=menu[i]?.items.findIndex(d=>item.slug?d.slug===item.slug:d.name===item.name)
- return j>=0?i+'-'+j:null
+ return j>=0&&!menu[i].infoOnly?i+'-'+j:null
 }
 function repeatOrder(order,button,action){
  function apply(){
