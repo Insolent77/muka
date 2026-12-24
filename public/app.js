@@ -55,10 +55,16 @@ addEventListener('pageshow',syncFloating)
 const route=i=>'menu/'+menu[i].slug+'/'
 const dishRoute=k=>route(split(k)[0])+dish(k).slug+'/'
 const orderable=k=>!!dish(k)&&!menu[split(k)[0]].infoOnly
-const infoText='Только в кафе. Онлайн-заказ недоступен. Объём и точное наименование уточните у сотрудника.'
+// Longest visible side in each 288px PNG (alpha > 35). Keep the layout box fixed.
+const iconExtent={
+ pizza:236,khachapuri:272,khinkali:263,shashlyk:259,salaty:262,napitki:267,
+ shaurma:274,burgery:244,goryachee:249,zakuski:250,supy:242,'chay-i-kofe':259,
+ deserty:268,varenye:268,pivo:250
+}
 const split=k=>k.split('-').map(Number)
 function icon(i,group){
- return `<img class="icon" src="public/cat-${group?.slug||menu[i].slug}.png" width="288" height="288" alt="">`
+ const slug=group?.slug||menu[i].slug
+ return `<span class="icon"><img src="public/cat-${slug}.png" style="--extent:${iconExtent[slug]||254}" width="288" height="288" alt=""></span>`
 }
 // The drawings on bread.jpg are unevenly spaced. Use their actual bounds.
 const breadBounds=[
@@ -68,6 +74,8 @@ const breadBounds=[
  [0,935,310,319],[310,935,315,319],[625,935,305,319],[930,935,324,319]
 ]
 function visual(k){
+ const category=menu[split(k)[0]]
+ if(category.infoOnly)return `<img class="art" src="public/cat-${category.slug}.png" alt="">`
  const {image,tile,columns=4}=dish(k)
  if(tile===undefined)return `<img class="actual" src="public/${image}" alt="">`
  if(image==='bread.jpg'){
@@ -77,6 +85,10 @@ function visual(k){
  const step=100/Math.max(1,columns-1)
  const x=tile%columns*step, y=Math.floor(tile/columns)*step
  return `<span class="art" style="background-image:url(public/${image});background-size:${columns*100}% ${columns*100}%;background-position:${x}% ${y}%"></span>`
+}
+function priceRow(k){
+ const action=orderable(k)?`<div data-qty="${k}">${controls(k)}</div>`:'<small class="cafe-only">Только в кафе</small>'
+ return `<div class="buy"><strong>${money(dish(k).price)}</strong>${action}</div>`
 }
 function controls(k){
  if(!orderable(k))return ''
@@ -93,6 +105,15 @@ function refreshCart(){
  document.querySelectorAll('[data-qty]').forEach(el=>el.innerHTML=controls(el.dataset.qty))
 }
 const norm=v=>v.toLowerCase().replaceAll('ё','е').replace(/[\s\u00ad\u200b‐‑‒–—−-]+/g,' ').trim()
+function alignTabs(){
+ const tabs=$('#tabs'),tab=tabs.querySelector('.selected')
+ if(!tab)return
+ if(matchMedia('(max-width:950px)').matches){
+  tabs.scrollLeft=tab.offsetLeft+(tab.offsetWidth-tabs.clientWidth)/2
+ }else{
+  tabs.scrollTop=tab.offsetTop+(tab.offsetHeight-tabs.clientHeight)/2
+ }
+}
 function render(){
  if(!$('#menu'))return
  const query=$('#search').value.trim()
@@ -106,6 +127,7 @@ function render(){
   const current=!query&&s===selected
   return `<a href="${s.path}" class="${s.group?'subgroup ':''}${current?'selected':''}" ${current?'aria-current="page"':''}>${icon(s.i,s.group)}${s.name}</a>`
  }).join('')
+ alignTabs()
  $('#results').innerHTML=sections.map(({c,i,group,name})=>{
  if(!query&&(i!==active||(selected?.group&&group!==selected.group)))return ''
  const cards=c.items.map((d,j)=>{
@@ -113,12 +135,10 @@ function render(){
  const name=norm(c.name+' '+d.name)
  if(!words.every(word=>name.includes(word))&&!name.replaceAll(' ','').includes(words.join('')))return ''
  const k=i+'-'+j
- if(c.infoOnly)return `<a href="${dishRoute(k)+search}"><span>${d.name}</span><strong>${money(d.price)}</strong></a>`
- return `<div class="card"><a href="${dishRoute(k)+search}"><div class="picture">${visual(k)}</div>${d.name}</a><div class="buy"><strong>${money(d.price)}</strong><div data-qty="${k}">${controls(k)}</div></div></div>`
+ return `<div class="card"><a href="${dishRoute(k)+search}"><div class="picture">${visual(k)}</div>${d.name}</a>${priceRow(k)}</div>`
  }).filter(Boolean)
  if(!cards.length)return ''
  const heading=`<h2>${name}<small>${cards.length}</small></h2>`
- if(c.infoOnly)return heading+`<p>${infoText}</p><div class="price-list">${cards.join('')}</div>`
  return heading+`<div class="grid">${cards.join('')}</div>`+(query||group?'':gallery(c))
  }).join('')||`<p>Ничего не нашли. Попробуйте другое название.</p><a class="soft" href="${categorySlug?selected.path:'menu/'}">Сбросить поиск</a>`
 }
@@ -178,20 +198,17 @@ function detail(){
  document.title=d.name+' · MUKA Pizza'
  const group=c.groups?.find(g=>g.slug===d.group)
  const back=route(i)+(group?group.slug+'/':'')+(params.has('q')?'?q='+encodeURIComponent(params.get('q')):'')
- if(c.infoOnly){
-  $('#detail').innerHTML=`<a href="${back}">← ${params.has('q')?'К результатам поиска':c.name}</a>
-  <div class="product info-only"><h1>${d.name}</h1><p><strong>${money(d.price)}</strong></p><p>${infoText}</p></div>`
-  return
- }
- const caption=d.tile===undefined?'Фото MUKA из ВКонтакте':'Иллюстрация · подача может отличаться'
+ const caption=!c.infoOnly&&d.tile===undefined?'Фото MUKA из ВКонтакте':'Иллюстрация · подача может отличаться'
+ const details=c.infoOnly?'<p>Онлайн-заказ недоступен. Объём и точное наименование уточните у сотрудника кафе.</p>':
+ `<p><a href="delivery/">Доставка и самовывоз →</a></p>
+ <small>Точный состав, вес порции и аллергены уточните в кафе по телефону <a href="#demo-call" data-call>+7 (905) 014-55-50</a>.</small>`
  const portion=d.name.match(/\d+ шт\.|\d+(?:,\d+)? л/)?.[0]
  $('#detail').innerHTML=`<a href="${back}">← ${params.has('q')?'К результатам поиска':group?.name||c.name}</a>
  <div class="product"><div><div class="picture">${visual(k)}</div><small>${caption}</small></div>
  <div><small>${c.name}</small><h1>${d.name}</h1><p>${description}</p>
  ${portion?'<p>Порция · '+portion+'</p>':''}
- <div class="buy"><strong>${money(d.price)}</strong><div data-qty="${k}">${controls(k)}</div></div>
- <p><a href="delivery/">Доставка и самовывоз →</a></p>
- <small>Точный состав, вес порции и аллергены уточните в кафе по телефону <a href="#demo-call" data-call>+7 (905) 014-55-50</a>.</small></div></div>
+ ${priceRow(k)}
+ ${details}</div></div>
  ${gallery(c)}`
 }
 function closeCart(){
@@ -263,9 +280,7 @@ async function init(){
  if($('#categories'))$('#categories').innerHTML=menu.slice(0,6).map((c,i)=>`<a href="${route(i)}" style="--i:${i}">${icon(i)}${c.name}</a>`).join('')
  if($('#search')){
  render()
- const tab=$('#tabs .selected')
- if(tab&&innerWidth<=950)$('#tabs').scrollLeft=tab.offsetLeft-16
- else if(tab)$('#tabs').scrollTop=Math.max(0,tab.offsetTop-$('#tabs').offsetTop-100)
+ new ResizeObserver(alignTabs).observe($('#tabs'))
  }
  if($('#detail'))detail()
  refreshCart()

@@ -26,7 +26,8 @@ h1{font-size:min(6.6vw,104px);line-height:.98}
 .copy span{font-size:1.2em;line-height:1}
 #categories{display:grid;grid-template-columns:repeat(6,1fr);margin:0 -1%}
 #categories a{font-size:clamp(17px,1.85vw,30px);animation:enter .6s backwards;animation-delay:calc(.12s + var(--i)*65ms)}
-.icon{display:block;object-fit:contain;transition:transform .35s}
+.icon{display:block;transition:transform .35s}
+.icon img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(calc(254 / var(--extent)))}
 #categories .icon{width:92%;height:auto;aspect-ratio:210/148;margin:auto}
 #categories a:hover .icon{transform:translateY(-6px) rotate(-4deg)}
 #menu,.info,#reviews{margin:6vw 0;scroll-margin:20px}
@@ -126,19 +127,17 @@ header a[aria-current]{color:var(--red)}
 #search{padding-left:3em;border-radius:40px}
 #search:focus{outline:2px solid var(--red)}
 .catalog{display:grid;grid-template-columns:clamp(200px,18vw,265px) 1fr;gap:3vw;align-items:start;margin-top:2em}
-#tabs{display:flex;flex-direction:column;align-items:stretch;gap:3px;position:sticky;top:calc(var(--header-height) + 10px);max-height:calc(100dvh - var(--header-height) - 26px);overflow:auto;scrollbar-width:thin}
+/* Reserve the menu heading and both margins above the first row. */
+#tabs{display:flex;flex-direction:column;align-items:stretch;gap:3px;position:sticky;top:calc(var(--header-height) + 10px);max-height:max(150px,calc(100dvh - var(--header-height) - 4.4em - clamp(56px,5.3vw,80px) - 18px));overflow:auto;scrollbar-width:thin}
 #tabs a{border-radius:16px;display:flex;gap:12px;align-items:center;font-size:clamp(16px,1.22vw,19px);padding:5px 12px;white-space:nowrap;min-height:48px}
 #tabs a:hover,#tabs .selected{background:#f6e8df;color:#b83831}
 #tabs .selected{font-weight:600}
 #tabs .icon{width:40px;height:40px;flex:none}
 #tabs a{flex:none}
-@media(min-width:951px){#tabs .subgroup{margin-left:14px}}
-.price-list{background:white;border:1px solid var(--line);border-radius:20px;padding:0 1em;margin-bottom:2em}
-.price-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
-.price-list a+a{border-top:1px solid var(--line)}
-.price-list strong{white-space:nowrap}
-#detail .info-only{display:block;max-width:780px}
-#detail .info-only h1{font-size:clamp(30px,4vw,54px);overflow-wrap:anywhere}
+.cafe-only{font-size:14px;line-height:1.25;color:var(--ink)}
+.card .cafe-only{display:flex;align-items:center;min-height:42px}
+.card .buy:has(.cafe-only){flex-wrap:nowrap}
+img.art{height:auto;object-fit:contain;mix-blend-mode:normal}
 #results{min-width:0}
 #results h2,#detail h2{font-size:clamp(31px,3vw,46px);margin:0 0 .65em;display:flex;align-items:center;gap:14px}
 #results h2 small{font:16px 'Segoe UI',sans-serif;letter-spacing:0;border-radius:40px;background:#efe5dc;padding:6px 12px}
@@ -179,7 +178,7 @@ header a[aria-current]{color:var(--red)}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:950px){
 .catalog{display:block;margin-top:15px}
-#tabs{flex-direction:row;position:relative;top:0;overflow:auto;scrollbar-width:thin;padding-bottom:8px;margin-bottom:16px}
+#tabs{flex-direction:row;position:relative;top:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;max-height:none;scrollbar-width:thin;padding-bottom:8px;margin-bottom:16px}
 #tabs a{background:#f6efe8}
 #tabs .selected{background:#f3ded4}
 }
