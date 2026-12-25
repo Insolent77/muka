@@ -55,36 +55,13 @@ addEventListener('pageshow',syncFloating)
 const route=i=>'menu/'+menu[i].slug+'/'
 const dishRoute=k=>route(split(k)[0])+dish(k).slug+'/'
 const orderable=k=>!!dish(k)&&!menu[split(k)[0]].infoOnly
-// Longest visible side in each 288px PNG (alpha > 35). Keep the layout box fixed.
-const iconExtent={
- pizza:236,khachapuri:272,khinkali:263,shashlyk:259,salaty:262,napitki:267,
- shaurma:274,burgery:244,goryachee:249,zakuski:250,supy:242,'chay-i-kofe':259,
- deserty:268,varenye:268,pivo:250
-}
 const split=k=>k.split('-').map(Number)
 function icon(i,group){
- const slug=group?.slug||menu[i].slug
- return `<span class="icon"><img src="public/cat-${slug}.png" style="--extent:${iconExtent[slug]||254}" width="288" height="288" alt=""></span>`
+ const section=group||menu[i]
+ return '<span class="icon"><img src="public/'+section.icon+'" width="144" height="144" alt=""></span>'
 }
-// The drawings on bread.jpg are unevenly spaced. Use their actual bounds.
-const breadBounds=[
- [0,20,309,304],[310,20,316,304],[626,20,304,304],[930,20,324,304],
- [0,330,319,308],[319,330,259,308],[578,330,340,308],[918,330,336,308],
- [0,644,307,284],[307,644,306,284],[613,644,311,284],[924,644,330,284],
- [0,935,310,319],[310,935,315,319],[625,935,305,319],[930,935,324,319]
-]
 function visual(k){
- const category=menu[split(k)[0]]
- if(category.infoOnly)return `<img class="art" src="public/cat-${category.slug}.png" alt="">`
- const {image,tile,columns=4}=dish(k)
- if(tile===undefined)return `<img class="actual" src="public/${image}" alt="">`
- if(image==='bread.jpg'){
-  const [x,y,w,h]=breadBounds[tile]
-  return `<svg class="art" viewBox="0 0 ${w} ${h}" aria-hidden="true"><svg width="${w}" height="${h}" overflow="hidden"><image href="public/bread.jpg" x="-${x}" y="-${y}" width="1254" height="1254"/></svg></svg>`
- }
- const step=100/Math.max(1,columns-1)
- const x=tile%columns*step, y=Math.floor(tile/columns)*step
- return `<span class="art" style="background-image:url(public/${image});background-size:${columns*100}% ${columns*100}%;background-position:${x}% ${y}%"></span>`
+ return '<img class="actual" decoding="async" src="public/'+dish(k).image+'" alt="">'
 }
 function priceRow(k){
  const action=orderable(k)?`<div data-qty="${k}">${controls(k)}</div>`:'<small class="cafe-only">Только в кафе</small>'
@@ -198,7 +175,7 @@ function detail(){
  document.title=d.name+' · Печка'
  const group=c.groups?.find(g=>g.slug===d.group)
  const back=route(i)+(group?group.slug+'/':'')+(params.has('q')?'?q='+encodeURIComponent(params.get('q')):'')
- const caption='Иллюстрация · подача может отличаться'
+ const caption=`Фото для примера · состав и подача могут отличаться · <a href="credits/#${d.slug}">Источник</a>`
  const details=c.infoOnly?'<p>Онлайн-заказ недоступен. Объём и точное наименование уточните у сотрудника кафе.</p>':
  `<p><a href="delivery/">Доставка и самовывоз →</a></p>
  <small>Точный состав, вес порции и аллергены уточните в кафе по телефону <a href="#demo-call" data-call>+7 (000) 555-01-23</a>.</small>`

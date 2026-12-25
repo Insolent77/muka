@@ -26,8 +26,8 @@ h1{font-size:min(6.6vw,104px);line-height:.98}
 #categories{display:grid;grid-template-columns:repeat(6,1fr);margin:0 -1%}
 #categories a{font-size:clamp(17px,1.85vw,30px);animation:enter .6s backwards;animation-delay:calc(.12s + var(--i)*65ms)}
 .icon{display:block;transition:transform .35s}
-.icon img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(calc(254 / var(--extent)))}
-#categories .icon{width:92%;height:auto;aspect-ratio:210/148;margin:auto}
+.icon img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#categories .icon{width:65%;height:auto;aspect-ratio:1;margin:0 auto 10px}
 #categories a:hover .icon{transform:translateY(-6px) rotate(-4deg)}
 #menu,.info,#reviews{margin:6vw 0;scroll-margin:20px}
 h2{font-size:clamp(40px,5vw,76px)}
@@ -136,7 +136,6 @@ header a[aria-current]{color:var(--red)}
 .cafe-only{font-size:14px;line-height:1.25;color:var(--ink)}
 .card .cafe-only{display:flex;align-items:center;min-height:42px}
 .card .buy:has(.cafe-only){flex-wrap:nowrap}
-img.art{height:auto;object-fit:contain;mix-blend-mode:normal}
 #results{min-width:0}
 #results h2,#detail h2{font-size:clamp(31px,3vw,46px);margin:0 0 .65em;display:flex;align-items:center;gap:14px}
 #results h2 small{font:16px 'Segoe UI',sans-serif;letter-spacing:0;border-radius:40px;background:#efe5dc;padding:6px 12px}
@@ -147,15 +146,12 @@ img.art{height:auto;object-fit:contain;mix-blend-mode:normal}
 .picture{display:grid;place-items:center;overflow:hidden;border-radius:16px;aspect-ratio:1.35;position:relative;isolation:isolate}
 .card .picture{margin-bottom:18px}
 .picture>*{transition:transform .35s}
-.card a:hover .picture>*{transform:scale(1.05) rotate(-3deg)}
-.art{display:block;width:100%;aspect-ratio:1;background-repeat:no-repeat;mix-blend-mode:darken}
-.picture .art{width:72%}
-.actual{width:100%;height:100%;object-fit:cover;position:absolute;object-position:50% 68%}
+.card a:hover .picture>*{transform:scale(1.05)}
+.actual{width:100%;height:100%;object-fit:cover;position:absolute;object-position:center}
 .buy{display:flex;align-items:center;justify-content:space-between;margin-top:1em;gap:6px;flex-wrap:wrap}
 .buy strong{font-weight:500;white-space:nowrap}
 .product{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;margin:2em 0 4em}
 .product .picture{background:white;aspect-ratio:1.12;border-radius:32px;margin-bottom:12px}
-.product .art{width:79%}
 .product a{text-decoration:underline;text-underline-offset:4px}
 .product h1{margin-top:12px;overflow-wrap:anywhere}
 .product .buy{font-size:1.45em;border-block:1px solid var(--line);padding:.75em 0}
@@ -170,7 +166,6 @@ img.art{height:auto;object-fit:contain;mix-blend-mode:normal}
 .line small{font-weight:400;margin-bottom:5px}
 .line strong{justify-self:end}
 .line .picture{width:68px;aspect-ratio:1;flex:none}
-.line .art{width:100%}
 .line button{width:36px;height:36px}
 #summary .title{margin:12px 0}
 #summary button,#summary .red{width:100%}
@@ -190,7 +185,6 @@ img.art{height:auto;object-fit:contain;mix-blend-mode:normal}
 .card{padding:10px;border-radius:18px}
 .card a{font-size:17px}
 .card .picture{aspect-ratio:1.1;margin-bottom:12px}
-.picture .art{width:86%}
 .buy .step button{width:33px;height:39px}
 .card .buy:has(.step){align-items:flex-start;flex-direction:column}
 .find{width:54%;font-size:14px}
@@ -276,7 +270,6 @@ dialog:has(.demo) [role=alert]:not(:empty){margin:0;padding:8px 20px;font-size:1
 .repeat-options .link{padding-inline:14px}
 @media(max-width:650px){.repeat-options button{width:100%}}
 .past .entry .picture{width:clamp(48px,10vw,76px);flex:none;aspect-ratio:1}
-.past .entry .art{width:100%}
 .past .entry span{flex:1}
 .past dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
 .past dd{margin:0;text-align:right}
@@ -303,3 +296,6 @@ dialog:has(.demo) [role=alert]:not(:empty){margin:0;padding:8px 20px;font-size:1
  #basket{padding:9px 14px;white-space:nowrap}
  #profile{padding:10px}
 }
+
+.photo-credit{text-align:center;font-size:15px;margin-top:3rem}
+.photo-credit a,.product small a{text-decoration:underline;text-underline-offset:3px}
