@@ -16,7 +16,7 @@ function leaveOverlay(){
  if(history.state?.overlay)history.back()
  else{
   history.replaceState(null,'',root)
-  document.title='MUKA Pizza — кафе и доставка на Бору'
+  document.title='Печка — демо кафе с доставкой'
   $('nav a[href="./"]').setAttribute('aria-current','page')
  }
 }
@@ -94,7 +94,7 @@ document.addEventListener('click',e=>{
  const fromCart=!!e.target.closest('#cart')
  if(fromCart)closeCart()
  screen('Позвонить в кафе',`<p class="notice">Деморежим · звонок не совершается.</p>
- <strong>+7 (905) 014-55-50</strong><p>Ежедневно с 10:00 до 22:00</p>
+ <strong>+7 (000) 555-01-23</strong><p>Ежедневно с 10:00 до 22:00</p>
  <button class="red" id="done">${fromCart?'Вернуться в корзину':'Понятно'}</button>`)
  $('#done').onclick=()=>fromCart?basket():dialog.close()
 })
@@ -227,8 +227,8 @@ function checkout(){
  <fieldset><legend>Как получить заказ</legend><div class="options">
  <label><input type="radio" name="mode" value="Доставка" checked>Доставка</label>
  <label><input type="radio" name="mode" value="Самовывоз">Самовывоз</label></div></fieldset>
- <label id="locationField">Адрес доставки<input name="address" required maxlength="180" pattern=".*\\S.*" placeholder="Бор, ул. Примерная, 1"></label>
- <small id="pickup" hidden>Бор, ул. Коммунистическая, 24А · 10:00–22:00</small>
+ <label id="locationField">Адрес доставки<input name="address" required maxlength="180" pattern=".*\\S.*" placeholder="Тестоград, ул. Примерная, 1"></label>
+ <small id="pickup" hidden>Тестоград, ул. Пекарская, 7 · 10:00–22:00</small>
  <label>Комментарий <small>необязательно</small><textarea name="note" rows="2" maxlength="400" placeholder="Например, без приборов"></textarea></label>
  <fieldset><legend>Способ оплаты · демо</legend><div class="options">
  <label><input type="radio" name="payment" value="Карта" checked>Карта</label>
@@ -241,7 +241,7 @@ function checkout(){
  $('#fill').onclick=()=>{
   f.name.value='Тестовый Гость'
   if(!user)fillPhone(f.phone)
-  f.address.value='Бор, ул. Примерная, 1'
+  f.address.value='Тестоград, ул. Примерная, 1'
  }
  form.onchange=e=>{
   if(e.target.name!=='mode')return
@@ -280,7 +280,7 @@ function checkout(){
 }
 const clearButton='<button class="link" id="clear">Очистить демоданные</button>'
 function confirmClear(){
- screen('Очистить демоданные?',`<p>Удалятся корзина, текущий вход и заказы всех тестовых номеров MUKA в этом браузере.</p>
+ screen('Очистить демоданные?',`<p>Удалятся корзина, текущий вход и заказы всех тестовых номеров кафе «Печка» в этом браузере.</p>
  <button class="red" id="confirm">Удалить демоданные</button><button class="outline" id="cancel">Отмена</button>`)
  $('#cancel').onclick=()=>dialog.close()
  $('#confirm').onclick=()=>{

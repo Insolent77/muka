@@ -1,6 +1,6 @@
 // Optional local preview. GitHub Pages serves the same static files directly.
 const http=require('node:http'), fs=require('node:fs')
-const types={html:'text/html; charset=utf-8',js:'text/javascript',json:'application/json',css:'text/css',jpg:'image/jpeg',png:'image/png',gif:'image/gif',wav:'audio/wav'}
+const types={svg:'image/svg+xml',html:'text/html; charset=utf-8',js:'text/javascript',json:'application/json',css:'text/css',jpg:'image/jpeg',png:'image/png',gif:'image/gif',wav:'audio/wav'}
 http.createServer(async(req,res)=>{
  const path=req.url.split('?')[0].replace(/^\/muka\//,'/')
  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return}

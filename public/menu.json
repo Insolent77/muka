@@ -2,10 +2,9 @@
   {
     "name": "Пицца",
     "photos": [
-      21,
-      22,
-      23,
-      24
+      "oven",
+      "pizza",
+      "dinner"
     ],
     "items": [
       {
@@ -146,16 +145,14 @@
   },
   {
     "name": "Хачапури",
-    "photos": [
-      19,
-      20
-    ],
+    "photos": [],
     "items": [
       {
         "name": "По-аджарски",
         "price": 620,
-        "image": "19.jpg",
-        "slug": "po-adzharski"
+        "image": "bread.jpg",
+        "slug": "po-adzharski",
+        "tile": 1
       },
       {
         "name": "По-аджарски XXL",
@@ -204,12 +201,7 @@
   },
   {
     "name": "Хинкали",
-    "photos": [
-      26,
-      25,
-      6,
-      27
-    ],
+    "photos": [],
     "items": [
       {
         "name": "С курицей",
@@ -235,20 +227,23 @@
       {
         "name": "Жареные хинкали",
         "price": 130,
-        "image": "27.jpg",
-        "slug": "zharenye"
+        "image": "bread.jpg",
+        "slug": "zharenye",
+        "tile": 7
       },
       {
         "name": "В сливочном соусе",
         "price": 470,
-        "image": "25.jpg",
-        "slug": "v-slivochnom-souse"
+        "image": "bread.jpg",
+        "slug": "v-slivochnom-souse",
+        "tile": 8
       },
       {
         "name": "Жареные мини-хинкали, 7 шт.",
         "price": 300,
-        "image": "6.jpg",
-        "slug": "zharenye-mini-khinkali"
+        "image": "bread.jpg",
+        "slug": "zharenye-mini-khinkali",
+        "tile": 9
       }
     ],
     "slug": "khinkali"
@@ -256,11 +251,7 @@
   {
     "name": "Шашлык",
     "photos": [
-      7,
-      8,
-      9,
-      10,
-      11
+      "grilled"
     ],
     "items": [
       {
@@ -374,22 +365,20 @@
   {
     "name": "Салаты",
     "photos": [
-      12,
-      13,
-      14,
-      15
+      "salad",
+      "greens"
     ],
     "items": [
       {
         "name": "Цезарь с курицей",
         "price": 450,
-        "image": "13.jpg",
+        "image": "greens.jpg",
         "slug": "tsezar-s-kuritsey"
       },
       {
         "name": "Цезарь с креветками",
         "price": 470,
-        "image": "14.jpg",
+        "image": "salad.jpg",
         "slug": "tsezar-s-krevetkami"
       },
       {
@@ -1021,7 +1010,12 @@
       }
     ],
     "slug": "deserty",
-    "groups": [{"name": "Варенье", "slug": "varenye"}]
+    "groups": [
+      {
+        "name": "Варенье",
+        "slug": "varenye"
+      }
+    ]
   },
   {
     "name": "Пиво",
@@ -1029,15 +1023,51 @@
     "infoOnly": true,
     "photos": [],
     "items": [
-      {"name": "Арне", "price": 100, "slug": "arne"},
-      {"name": "Доктор Дизель (фруктовое)", "price": 120, "slug": "doktor-dizel-fruktovoe"},
-      {"name": "Амстел", "price": 100, "slug": "amstel"},
-      {"name": "Бочкарёв Белый Колос", "price": 100, "slug": "bochkarev-belyy-kolos"},
-      {"name": "Бочкарёв живой разлив", "price": 120, "slug": "bochkarev-zhivoy-razliv"},
-      {"name": "Бочкарёв Холод и Солод", "price": 100, "slug": "bochkarev-kholod-i-solod"},
-      {"name": "Бочкарёв Гриль и Хмель", "price": 100, "slug": "bochkarev-gril-i-khmel"},
-      {"name": "Крушовице чёрное / светлое", "price": 130, "slug": "krushovitse-chernoe-svetloe"},
-      {"name": "Крушовице безалкогольное", "price": 100, "slug": "krushovitse-bezalkogolnoe"}
+      {
+        "name": "Арне",
+        "price": 100,
+        "slug": "arne"
+      },
+      {
+        "name": "Доктор Дизель (фруктовое)",
+        "price": 120,
+        "slug": "doktor-dizel-fruktovoe"
+      },
+      {
+        "name": "Амстел",
+        "price": 100,
+        "slug": "amstel"
+      },
+      {
+        "name": "Бочкарёв Белый Колос",
+        "price": 100,
+        "slug": "bochkarev-belyy-kolos"
+      },
+      {
+        "name": "Бочкарёв живой разлив",
+        "price": 120,
+        "slug": "bochkarev-zhivoy-razliv"
+      },
+      {
+        "name": "Бочкарёв Холод и Солод",
+        "price": 100,
+        "slug": "bochkarev-kholod-i-solod"
+      },
+      {
+        "name": "Бочкарёв Гриль и Хмель",
+        "price": 100,
+        "slug": "bochkarev-gril-i-khmel"
+      },
+      {
+        "name": "Крушовице чёрное / светлое",
+        "price": 130,
+        "slug": "krushovitse-chernoe-svetloe"
+      },
+      {
+        "name": "Крушовице безалкогольное",
+        "price": 100,
+        "slug": "krushovitse-bezalkogolnoe"
+      }
     ]
   }
 ]

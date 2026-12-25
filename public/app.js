@@ -144,14 +144,14 @@ function render(){
 }
 function gallery(c){
  if(!c.photos.length)return ''
- return '<h2>Из кухни MUKA</h2><p>Фото раздела «'+c.name+'» из ВКонтакте</p><div class="photos">'+c.photos.map(n=>'<img loading="lazy" src="public/'+n+'.jpg" alt="'+c.name+'" data-photo="'+n+'" tabindex="0">').join('')+'</div>'
+ return '<h2>Фотогалерея</h2><p>Примеры подачи · Unsplash</p><div class="photos">'+c.photos.map(n=>'<img loading="lazy" src="public/'+n+'.jpg" alt="'+c.name+'" data-photo="'+n+'" tabindex="0">').join('')+'</div>'
 }
 function openGallery(thumbnail){
  const slides=[...thumbnail.closest('.photos').querySelectorAll('[data-photo]')]
  let index=slides.indexOf(thumbnail)
  const arrow=(step,label)=>`<button class="slide-arrow" data-step="${step}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>`
  show(`<div class="viewer">
-  <h2>MUKA <small aria-live="polite"></small></h2>
+  <h2>Печка <small aria-live="polite"></small></h2>
   <div class="stage">
    <img alt="" draggable="false">
    ${slides.length>1?arrow(-1,'Предыдущее фото')+arrow(1,'Следующее фото'):''}
@@ -195,13 +195,13 @@ function detail(){
  const [i,j]=split(k),c=menu[i],d=dish(k)
  const pizza=['Классическая пицца с томатами, сыром и базиликом.','Ветчина и грибы на неаполитанской основе.','Пицца с грибной начинкой.','Цыплёнок с ароматным соусом песто.','Пицца с пряной колбасой пепперони.','Сладкая груша и пикантная горгонзола.','Сочетание четырёх видов сыра.','Ветчина и вяленые томаты.','Креветки со сладким ананасом.','Пицца с беконом.','Мясная пицца.','Пицца с курицей.','Пицца по мотивам салата «Цезарь».','Пармская пицца.','Пицца с ананасом.','Два вкуса в одной пицце. Укажите пожелания в комментарии к заказу.','Пицца с морепродуктами.']
  const description=d.description||(i===0&&pizza[j])||({'1-0':'Открытая лодочка из теста с сыром и яйцом.','2-5':'Семь маленьких хинкали с хрустящей жареной корочкой.','2-4':'Хинкали в нежном сливочном соусе.'})[k]||''
- document.title=d.name+' · MUKA Pizza'
+ document.title=d.name+' · Печка'
  const group=c.groups?.find(g=>g.slug===d.group)
  const back=route(i)+(group?group.slug+'/':'')+(params.has('q')?'?q='+encodeURIComponent(params.get('q')):'')
- const caption=!c.infoOnly&&d.tile===undefined?'Фото MUKA из ВКонтакте':'Иллюстрация · подача может отличаться'
+ const caption='Иллюстрация · подача может отличаться'
  const details=c.infoOnly?'<p>Онлайн-заказ недоступен. Объём и точное наименование уточните у сотрудника кафе.</p>':
  `<p><a href="delivery/">Доставка и самовывоз →</a></p>
- <small>Точный состав, вес порции и аллергены уточните в кафе по телефону <a href="#demo-call" data-call>+7 (905) 014-55-50</a>.</small>`
+ <small>Точный состав, вес порции и аллергены уточните в кафе по телефону <a href="#demo-call" data-call>+7 (000) 555-01-23</a>.</small>`
  const portion=d.name.match(/\d+ шт\.|\d+(?:,\d+)? л/)?.[0]
  $('#detail').innerHTML=`<a href="${back}">← ${params.has('q')?'К результатам поиска':group?.name||c.name}</a>
  <div class="product"><div><div class="picture">${visual(k)}</div><small>${caption}</small></div>

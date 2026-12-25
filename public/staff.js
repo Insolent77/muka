@@ -27,7 +27,7 @@ function examples(){
   if(i%2===0)items.push({name:'Морс клюквенный',qty:2,price:150})
   return {id:908-i,status,paid:i!==1,payment:i%2?'Карта':'СБП',items,mode:pickup?'Самовывоз':'Доставка',
    name:['Алиса','Марк','Соня','Лев','Мира','Ян','Вера','Максим'][i],phone:'+7000000090'+i,
-   address:pickup?'':'Бор, ул. Примерная, '+(i+1),note:i%2?'Без приборов':'Разрезать на 8 кусочков',
+   address:pickup?'':'Тестоград, ул. Примерная, '+(i+1),note:i%2?'Без приборов':'Разрезать на 8 кусочков',
    date:new Date(Date.now()-(i*6+2)*60000).toISOString(),sum:items.reduce((s,x)=>s+x.qty*x.price,0),
    reason:i===7?'По просьбе клиента':''}
  })

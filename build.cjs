@@ -14,7 +14,7 @@ function page(path,kind,title){
  if(!/^(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)+$/.test(path)||pages.has(path))throw Error('Invalid or duplicate URL: '+path)
  const depth=path.split('/').length-1
  const html=home.replace('<base href="./">','<base href="'+'../'.repeat(depth)+'">')
-  .replace(/<title>.*?<\/title>/,'<title>'+title.replaceAll('&','&amp;').replaceAll('<','&lt;')+' · MUKA Pizza</title>')
+  .replace(/<title>.*?<\/title>/,'<title>'+title.replaceAll('&','&amp;').replaceAll('<','&lt;')+' · Печка</title>')
   .replace('https://insolent77.github.io/muka/','https://insolent77.github.io/muka/'+path)
   .replace('<body class="index">','<body class="'+kind+'">')
   .replace(/<section class="hero">[\s\S]*?(?=<\/main>)/,()=>templates[kind]||home.slice(home.indexOf('<section'),home.indexOf('</main>')))
