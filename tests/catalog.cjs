@@ -24,6 +24,9 @@ async function test(browser,width){
  await p.goto(base)
  await p.waitForSelector('#categories img')
  assert.equal(await p.locator('#categories img').count(),6)
+ assert.deepEqual(await p.locator('#categories img').evaluateAll(imgs=>imgs.map(img=>img.getAttribute('src'))),
+  menu.slice(0,6).map(c=>'public/cat-'+c.slug+'.png'))
+ await p.locator('#categories img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())))
  await fits()
  await p.click('#categories a')
  await p.waitForSelector('#tabs .selected')

@@ -56,6 +56,11 @@ const route=i=>'menu/'+menu[i].slug+'/'
 const dishRoute=k=>route(split(k)[0])+dish(k).slug+'/'
 const orderable=k=>!!dish(k)&&!menu[split(k)[0]].infoOnly
 const split=k=>k.split('-').map(Number)
+function homeIcon({slug}){
+ // Longest painted side of each transparent 288 px illustration.
+ const extent={pizza:236,khachapuri:272,khinkali:263,shashlyk:259,salaty:262,napitki:267}
+ return `<span class="icon"><img src="public/cat-${slug}.png" style="--extent:${extent[slug]||254}" width="288" height="288" alt=""></span>`
+}
 function icon(i,group){
  const section=group||menu[i]
  return '<span class="icon"><img src="public/'+section.icon+'" width="144" height="144" alt=""></span>'
@@ -254,7 +259,7 @@ async function init(){
  menu=await (await fetch('public/menu.json',{cache:'no-cache'})).json()
  active=categorySlug?menu.findIndex(c=>c.slug===categorySlug):0
  loadBasket()
- if($('#categories'))$('#categories').innerHTML=menu.slice(0,6).map((c,i)=>`<a href="${route(i)}" style="--i:${i}">${icon(i)}${c.name}</a>`).join('')
+ if($('#categories'))$('#categories').innerHTML=menu.slice(0,6).map((c,i)=>`<a href="${route(i)}" style="--i:${i}">${homeIcon(c)}${c.name}</a>`).join('')
  if($('#search')){
  render()
  new ResizeObserver(alignTabs).observe($('#tabs'))

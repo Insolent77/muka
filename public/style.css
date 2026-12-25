@@ -27,7 +27,8 @@ h1{font-size:min(6.6vw,104px);line-height:.98}
 #categories a{font-size:clamp(17px,1.85vw,30px);animation:enter .6s backwards;animation-delay:calc(.12s + var(--i)*65ms)}
 .icon{display:block;transition:transform .35s}
 .icon img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
-#categories .icon{width:65%;height:auto;aspect-ratio:1;margin:0 auto 10px}
+#categories .icon{width:92%;height:auto;aspect-ratio:210/148;margin:auto}
+#categories .icon img{object-fit:contain;border-radius:0;transform:scale(calc(254 / var(--extent)))}
 #categories a:hover .icon{transform:translateY(-6px) rotate(-4deg)}
 #menu,.info,#reviews{margin:6vw 0;scroll-margin:20px}
 h2{font-size:clamp(40px,5vw,76px)}
